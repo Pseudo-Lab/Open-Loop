@@ -8,7 +8,8 @@ Reusable workflow for transforming a Pseudo Lab GitHub README and project page i
 - [Quick start](references/example-input.md) — copyable invocation.
 - [Workflow and QA](references/workflow.md) — execution phases and review criteria.
 - [Templates](assets/) — reusable Markdown templates.
-- [Science Agent Leaderboard](../../../projects/science-agent-leaderboard/Alice/) — worked example.
+- [Projects](projects/) — worked examples for OpenLoop and Science Agent Leaderboard.
+- Shared project submissions: [OpenLoop](../../../projects/openloop/Alice/) · [Science Agent Leaderboard](../../../projects/science-agent-leaderboard/Alice/).
 - [CHANGELOG](CHANGELOG.md) — refinements.
 
 **Approvals:** project brief → visual copy selections → caption and final PDF QA. The skill does not automatically design or publish.
