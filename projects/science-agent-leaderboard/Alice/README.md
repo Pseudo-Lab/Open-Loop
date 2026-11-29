@@ -1,6 +1,6 @@
 # Science Agent Leaderboard — Alice
 
-Worked example of the [content storytelling workflow](../../../workflows/Alice/content-storytelling/).
+Worked example of the [content storytelling workflow](../../../workflows/Alice/project-linkedin-carousel/).
 
 - [Project brief](project-brief.md)
 - [Visual content](visual-content.md)

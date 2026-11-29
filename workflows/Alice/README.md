@@ -1,3 +1,3 @@
 # Alice — OpenLoop workflows
 
-- [Content storytelling](content-storytelling/) — source verification, project briefs, carousel copy, and LinkedIn captions.
+- [Project LinkedIn carousel](project-linkedin-carousel/) — source verification, project briefs, carousel copy, and LinkedIn captions.

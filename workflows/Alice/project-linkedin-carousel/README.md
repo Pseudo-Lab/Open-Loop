@@ -1,4 +1,4 @@
-# OpenLoop Content Storytelling — ChatGPT Skill
+# Project LinkedIn Carousel — OpenLoop ChatGPT Skill
 
 Reusable workflow for transforming a Pseudo Lab GitHub README and project page into a verified brief, four-page carousel copy, and LinkedIn caption.
 
