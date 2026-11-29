@@ -1,0 +1,127 @@
+{
+  "project": "Hugging Face w. DGX Spark",
+  "header_sub": "HF × DGX Spark",
+  "repo": "github.com/Pseudo-Lab/hf-with-dgx-spark",
+  "cards": [
+    {
+      "type": "cover_device",
+      "tag": "Pseudo Lab · Hugging Face KREW",
+      "headline": [
+        "An experiment on",
+        "*my desk* becomes",
+        "the next user’s",
+        "starting point."
+      ],
+      "device": "DGX Spark",
+      "model_chip": "Hugging Face model",
+      "caption": "12 weeks · 4 members · each runs their own DGX Spark"
+    },
+    {
+      "type": "terminal",
+      "headline": [
+        "Running a new AI model",
+        "on your own machine?",
+        "You hit *walls* →"
+      ],
+      "cmd": "$ python run_model.py",
+      "issues": [
+        [
+          "✗",
+          "The official example fails on my setup"
+        ],
+        [
+          "…",
+          "The first response is painfully slow"
+        ],
+        [
+          "?",
+          "What does this optimization flag change?"
+        ]
+      ],
+      "chips_title": "Each wall needs to be handled:",
+      "chips": [
+        "Install",
+        "Compute path",
+        "Memory & dtypes",
+        "Versions"
+      ]
+    },
+    {
+      "type": "flow",
+      "big": "4",
+      "big_label": "machines",
+      "headline": [
+        "rerun every fix, using only",
+        "the *public docs*."
+      ],
+      "steps": [
+        [
+          "W1–5",
+          "Learn"
+        ],
+        [
+          "W6–7",
+          "Pick"
+        ],
+        [
+          "W8–9",
+          "Improve"
+        ],
+        [
+          "W10",
+          "Verify"
+        ],
+        [
+          "W11–12",
+          "Publish"
+        ]
+      ],
+      "highlight": 3,
+      "facts": [
+        [
+          "≥2",
+          "machines must reproduce a problem first"
+        ],
+        [
+          "4",
+          "machines verify the fix independently"
+        ],
+        [
+          "1–3",
+          "pull requests to Hugging Face"
+        ]
+      ]
+    },
+    {
+      "type": "closing",
+      "headline": [
+        "No kernel skills",
+        "*required.*"
+      ],
+      "body": "Every fix that removes real user friction counts:",
+      "chips": [
+        [
+          "Connect",
+          "kernels to the model path"
+        ],
+        [
+          "Handle",
+          "versions & run conditions"
+        ],
+        [
+          "Reproduce",
+          "with a minimal test"
+        ],
+        [
+          "Document",
+          "KR guide · EN write-up"
+        ]
+      ],
+      "quote": [
+        "Every speed claim ships",
+        "with *before/after raw data.*"
+      ],
+      "cta": "Follow the 12-week log on GitHub"
+    }
+  ]
+}

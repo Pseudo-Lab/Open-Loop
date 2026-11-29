@@ -1,0 +1,13 @@
+CROSS-DOCUMENT QA
+
+  PASS  repo link in brief  (github.com/Pseudo-Lab/Science-Agent-Leaderboard)
+  PASS  repo link in post  (github.com/Pseudo-Lab/Science-Agent-Leaderboard)
+  PASS  card numbers are in the brief  (16, 7, 5, 1)
+  PASS  brief conflicts all resolved (→)
+  PASS  team confirmed by a person  (set team_confirmed_by_human: true in the brief after checking names)
+  PASS  caption body 90–120 words  (97 words)
+  PASS  caption does not repeat slide headlines
+  PASS  all links are https  (2 links)
+  PASS  carousel document title set
+
+RESULT: PASS
