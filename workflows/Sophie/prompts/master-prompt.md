@@ -1,0 +1,53 @@
+# Master Prompt
+
+Use with Claude (or any assistant that can run Python).
+1. Attach this workflow folder as a zip.
+2. Optionally attach the project page saved as PDF.
+3. Fill in the two lines marked < > and paste the block below.
+
+````
+# Task
+Turn a Pseudo Lab project's GitHub README into a 4-card English LinkedIn carousel
+(1080×1350) plus a LinkedIn caption, using the attached workflow folder.
+
+- GitHub repo: <REPO URL>
+- Project page PDF: <attached / none>
+
+# Setup
+- Unzip the folder. Read README.md, then templates/ and pipeline/build.py.
+- Install: pip install -r pipeline/requirements.txt && python -m playwright install chromium
+  If the browser can't be installed, build.py still makes the Figma SVGs. Tell me what was skipped.
+- Work in examples/<project-name>/ (create it).
+
+# Steps. Stop at every [HUMAN] gate and wait for my answer.
+1. Brief: read the full README (git clone if fetching is blocked) and the page PDF if attached.
+   Fill templates/project-brief.md. List every conflict between the sources.
+   [HUMAN] Ask me in ONE message:
+   - pick 1 of 2–3 cover hooks
+   - confirm the team names (never guess them; the sources can be outdated)
+   - resolve each source conflict
+   - confirm the audience
+   Save my answers in the brief (decisions, team_confirmed_by_human).
+2. Card copy: write the 4 cards (cover → problem → approach → closing), with the template for each.
+   Follow templates/visual-content.md.
+   Before showing me, write content.json and run a quick build. Fix any QA FAIL
+   (text overflow or overlap) by editing the copy, so the copy I approve already fits.
+   Then show me the copy in the chat, and say which lines you shortened.
+   [HUMAN] Wait for my explicit OK on the copy.
+3. Build: apply any changes I asked for and run python3 pipeline/build.py examples/<project>.
+   Fix every QA FAIL and rebuild. Do not change approved wording without asking me. If you changed build.py, run python3 pipeline/regress.py.
+4. Visual check: look at contact_sheet.png yourself (balance, empty space, one focal point per card).
+   [HUMAN] Show me the contact sheet. Also ask me to check one card on a phone.
+5. LinkedIn post: fill templates/linkedin-post.md, with 2 hook options for the first line.
+   [HUMAN] Ask me to pick the hook and finish the "Before posting" checklist.
+6. Cross-check: run python3 pipeline/check.py examples/<project>. Fix every FAIL.
+7. Log: fill templates/run-log.md (output / difficulty / to improve per step, human touchpoints).
+8. Deliver one zip: figma/, png/, carousel.pdf, contact_sheet.png, content.json,
+   project-brief.md, linkedin-post.md, qa_report.txt, check_report.txt, run-log.md.
+   Add 3 lines on importing figma/*.svg into Figma (drag in; text stays editable).
+
+# Rules
+- Use only facts from the sources. Never invent names, numbers or links.
+- When the sources disagree, ask me. Don't pick one silently.
+- Keep my decisions in the brief so you don't ask twice.
+````

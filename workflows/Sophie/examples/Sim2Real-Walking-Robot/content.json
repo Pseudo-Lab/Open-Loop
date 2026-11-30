@@ -1,0 +1,107 @@
+{
+  "project": "Sim2Real Walking Robot Challenge",
+  "repo": "github.com/Pseudo-Lab/Sim2Real-Walking-Robot",
+  "cards": [
+    {
+      "type": "cover_footprints",
+      "tag": "Pseudo Lab · Season 13",
+      "headline": [
+        "Can a robot that",
+        "learns to walk in",
+        "*simulation* walk",
+        "in the real world?"
+      ],
+      "panel_left": "SIMULATION",
+      "panel_right": "REAL WORLD",
+      "panel_caption": "12-week open research · Oct 2026 – Jan 2027"
+    },
+    {
+      "type": "compare",
+      "headline": [
+        "Robots learn to walk",
+        "in simulation in hours.",
+        "Then they meet *reality* →"
+      ],
+      "left_label": "SIMULATION",
+      "left_caption": "walks perfectly",
+      "right_label": "REAL WORLD",
+      "right_caption": "slips, shakes, falls"
+    },
+    {
+      "type": "stat",
+      "big": "~$400",
+      "headline": [
+        "an *open-source*, 3D-printed robot,",
+        "trained 4 ways, tested in 2 worlds."
+      ],
+      "body": [
+        "Lab robots cost tens of thousands of dollars.",
+        "This one makes real-world testing affordable."
+      ],
+      "rows": [
+        [
+          "A",
+          "Baseline"
+        ],
+        [
+          "B",
+          "Better reward"
+        ],
+        [
+          "C",
+          "Domain randomization"
+        ],
+        [
+          "D",
+          "Actuator modeling"
+        ]
+      ],
+      "cols": [
+        "SIM",
+        "REAL"
+      ],
+      "result": "= 8 results",
+      "hypothesis": "Hypothesis: C lowers sim scores but raises real ones."
+    },
+    {
+      "type": "closing",
+      "headline": [
+        "Not “does it walk?”",
+        "but *how well, and when.*"
+      ],
+      "body": "Every test is tagged with 6 “gap coordinates”:",
+      "chips": [
+        [
+          "Terrain",
+          "flat · slope · bumps"
+        ],
+        [
+          "Mass error",
+          "model vs. real parts"
+        ],
+        [
+          "Actuator delay",
+          "command → response"
+        ],
+        [
+          "Friction",
+          "foot vs. floor"
+        ],
+        [
+          "Sensor noise",
+          "IMU drift"
+        ],
+        [
+          "Voltage drop",
+          "torque as battery drains"
+        ]
+      ],
+      "quote": [
+        "A robot that *falls*",
+        "is still a result."
+      ],
+      "cta": "Open to all listeners · Discord #Room-GH"
+    }
+  ],
+  "header_sub": "Sim2Real"
+}

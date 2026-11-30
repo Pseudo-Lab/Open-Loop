@@ -1,0 +1,129 @@
+{
+  "project": "OpenLoop",
+  "header_sub": "OpenLoop",
+  "repo": "github.com/Pseudo-Lab/Open-Loop",
+  "cards": [
+    {
+      "type": "cover_loop",
+      "tag": "Pseudo Lab · Season 13",
+      "headline": [
+        "How does an",
+        "open-source project",
+        "in Korea reach a",
+        "*global* audience?"
+      ],
+      "center": "OpenLoop",
+      "steps": [
+        "Translate",
+        "Post",
+        "Visual",
+        "QA",
+        "Publish",
+        "Discover",
+        "Contribute"
+      ]
+    },
+    {
+      "type": "plus_list",
+      "headline": [
+        "Translation alone",
+        "*isn’t enough* →"
+      ],
+      "base": "Translation",
+      "base_note": "is only the start",
+      "items": [
+        [
+          "Project context",
+          "what it is and why it matters"
+        ],
+        [
+          "Global adaptation",
+          "written for readers outside Korea"
+        ],
+        [
+          "Technical accuracy",
+          "facts and meaning stay intact"
+        ],
+        [
+          "A path to contribute",
+          "readers can join through GitHub"
+        ]
+      ],
+      "result": "= a story the *world can find.*"
+    },
+    {
+      "type": "flow",
+      "big": "4",
+      "big_label": "stages",
+      "headline": [
+        "from manual drafts to a",
+        "*reusable* workflow."
+      ],
+      "steps": [
+        [
+          "W2–3",
+          "Build"
+        ],
+        [
+          "W5–6",
+          "Curate"
+        ],
+        [
+          "W7–9",
+          "Develop"
+        ],
+        [
+          "W10–13",
+          "Scale"
+        ]
+      ],
+      "highlight": 2,
+      "facts": [
+        [
+          "7",
+          "criteria to evaluate every output"
+        ],
+        [
+          "1",
+          "shared repository for all workflows"
+        ],
+        [
+          "15",
+          "weeks · Oct 2026 – Jan 2027"
+        ]
+      ]
+    },
+    {
+      "type": "closing",
+      "headline": [
+        "Build manually.",
+        "Standardize what works.",
+        "*Automate with purpose.*"
+      ],
+      "body": "Four ways to join the loop:",
+      "chips": [
+        [
+          "Builder",
+          "shape the project"
+        ],
+        [
+          "Runner",
+          "build, test, document"
+        ],
+        [
+          "Participant",
+          "join open sessions"
+        ],
+        [
+          "Contributor",
+          "improve it on GitHub"
+        ]
+      ],
+      "quote": [
+        "Let’s open the loop",
+        "*together.*"
+      ],
+      "cta": "Open sessions · Mondays 18:50 KST · Discord Room-AK"
+    }
+  ]
+}
