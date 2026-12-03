@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_name",
+    "season",
+    "github_url",
+    "project_page_url",
+    "what",
+    "why",
+    "how",
+    "learn_more",
+    "project_image",
+    "selection",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "season": {
+      "const": 13
+    },
+    "github_url": {
+      "type": "string",
+      "pattern": "^https://github\\.com/"
+    },
+    "project_page_url": {
+      "type": "string",
+      "pattern": "^https://pseudo-lab\\.com/"
+    },
+    "what": {
+      "type": "object",
+      "required": [
+        "supporting"
+      ],
+      "properties": {
+        "supporting": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "why": {
+      "type": "object",
+      "required": [
+        "headline",
+        "points"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "how": {
+      "type": "object",
+      "required": [
+        "headline",
+        "points"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "learn_more": {
+      "type": "object",
+      "required": [
+        "builders",
+        "runners",
+        "cta"
+      ],
+      "properties": {
+        "builders": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "runners": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cta": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "project_image": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selection": {
+      "type": "object",
+      "required": [
+        "what_id",
+        "why_id"
+      ],
+      "properties": {
+        "what_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "brief",
+        "visual_copy"
+      ],
+      "properties": {
+        "brief": {
+          "const": "approved"
+        },
+        "visual_copy": {
+          "const": "approved"
+        }
+      }
+    }
+  }
+}

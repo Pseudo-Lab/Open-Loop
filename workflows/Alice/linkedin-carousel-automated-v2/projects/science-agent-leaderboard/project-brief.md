@@ -59,16 +59,16 @@ The Pseudo Lab project page lists ten members. The English names below are **pro
 
 | Name | Role | GitHub Profile |
 |------|------|----------------|
-| Jun-ho Gong (공준호) | Builder; Project Lead / Architect (GitHub README) | Not specified |
-| Jin-woo Park (박진우) | Runner; Benchmark Research (GitHub README) | Not specified |
-| Bo-geum Kim (김보금) | Runner; Benchmark Designer (GitHub README) | Not specified |
-| Byeong-ju Chae (채병주) | Runner | Not specified |
-| In-young Jang (장인영) | Runner | Not specified |
-| Su-hyeon Kwon (권수현) | Runner | Not specified |
-| Jong-min Kim (김종민) | Runner | Not specified |
-| Ha-gyeong Ham (함하경) | Runner | Not specified |
-| Seon-bin Park (박선빈) | Runner | Not specified |
-| Ga-young Kim (김가영) | Runner; Evaluation Lead (GitHub README) | Not specified |
+| Junho Gong (공준호) | Builder; Project Lead / Architect (GitHub README) | Not specified |
+| Jinwoo Park (박진우) | Runner; Benchmark Research (GitHub README) | Not specified |
+| Bogeum Kim (김보금) | Runner; Benchmark Designer (GitHub README) | Not specified |
+| Byeongju Chae (채병주) | Runner | Not specified |
+| Inyoung Jang (장인영) | Runner | Not specified |
+| Suhyeon Kwon (권수현) | Runner | Not specified |
+| Jongmin Kim (김종민) | Runner | Not specified |
+| Hagyeong Ham (함하경) | Runner | Not specified |
+| Seonbin Park (박선빈) | Runner | Not specified |
+| Gayoung Kim (김가영) | Runner; Evaluation Lead (GitHub README) | Not specified |
 
 ## Key Messages
 

@@ -1,0 +1,1 @@
+Read SKILL.md and the referenced workflow documents. Keep the GitHub directory the single source of truth; regenerate the downloadable skill ZIP with scripts/package-skill.py whenever the workflow changes. Do not commit generated test outputs or publish without human approval.
