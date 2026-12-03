@@ -1,4 +1,4 @@
-# OpenLoop execution and QA reference
+# LinkedIn Carousel Assisted v1 — Historical execution and QA reference
 
 ## Inputs
 

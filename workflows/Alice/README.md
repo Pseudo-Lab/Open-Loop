@@ -1,13 +1,15 @@
-# Alice — OpenLoop workflows
+# Alice — OpenLoop Workflows
 
-## Active workflow
+## 1. Active — LinkedIn Carousel Automated v2
 
-[LinkedIn Carousel Automated v2](linkedin-carousel-automated-v2/) — automated SVG/PDF rendering after human source and wording approvals. Start with its Getting Started guide to choose ChatGPT/Claude custom skill or Codex/Claude Code repository execution.
+[Start here](linkedin-carousel-automated-v2/) · [Download skill ZIP](linkedin-carousel-automated-v2.zip)
 
-[Download the installable skill ZIP](linkedin-carousel-automated-v2.zip).
+AI-assisted content creation with automated SVG/PDF production. Choose skill-based execution (ChatGPT / Claude) or repository-based execution (Codex / Claude Code).
 
-## Archive
+## 2. Archive — LinkedIn Carousel Assisted v1
 
-[LinkedIn Carousel Assisted v1](linkedin-carousel-assisted-v1/) — original AI-assisted editorial workflow with manual Figma production, preserved as a comparison baseline.
+[Historical workflow](linkedin-carousel-assisted-v1/)
 
-The active GitHub workflow directory is the single source of truth; rebuild the skill ZIP from it with every release.
+Original AI-assisted content workflow with manual Figma design and PDF export. Preserved for evaluation and comparison only.
+
+The active GitHub workflow directory is the single source of truth. Regenerate the skill ZIP whenever the workflow is updated.
