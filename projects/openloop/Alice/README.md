@@ -8,4 +8,4 @@ Original Week 7 application, November 14, 2026.
 
 The visual copy is the original recovered artifact; missing files have not been recreated or presented as the original.
 
-[Workflow](../../../workflows/Alice/project-linkedin-carousel/)
+[Workflow](../../../workflows/Alice/linkedin-carousel-assisted-v1/)

@@ -1,0 +1,6 @@
+fonttools>=4.50,<5
+uharfbuzz>=0.39,<1
+Pillow>=10,<13
+lxml>=5,<7
+pypdf>=5,<7
+jsonschema>=4.21,<5

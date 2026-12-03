@@ -30,7 +30,7 @@ The team aims to share findings through a Hugging Face leaderboard and a researc
 
 🔗 Project Page: https://pseudo-lab.com/projects/18aed256-63fa-4ba0-8de0-bb9ce34fde93
 
-👥 Talk to the Team: Builder — Jun-ho Gong | Runners — Jin-woo Park, Bo-geum Kim, Byeong-ju Chae, In-young Jang, Su-hyeon Kwon, Jong-min Kim, Ha-gyeong Ham, Seon-bin Park, Ga-young Kim
+👥 Talk to the Team: Builder — Junho Gong | Runners — Jinwoo Park, Bogeum Kim, Byeongju Chae, Inyoung Jang, Suhyeon Kwon, Jongmin Kim, Hagyeong Ham, Seonbin Park, Gayoung Kim
 
 𝘌𝘹𝘱𝘭𝘰𝘳𝘦. 𝘊𝘰𝘯𝘵𝘳𝘪𝘣𝘶𝘵𝘦. 𝘉𝘶𝘪𝘭𝘥 𝘛𝘰𝘨𝘦𝘵𝘩𝘦𝘳.
 

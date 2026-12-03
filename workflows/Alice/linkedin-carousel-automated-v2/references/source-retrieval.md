@@ -1,0 +1,3 @@
+# Source retrieval
+
+Require all four inputs: GitHub repository URL, Pseudo Lab project page URL, manually copied complete page details, and uploaded project cover. Retrieve the GitHub README using available authorized tools; if unavailable request pasted README. Do not scrape the Pseudo Lab page or substitute inferred facts. Record source URLs, evidence and discrepancies. Flag missing facts and conflicting contributor roles; use Not specified where needed. Treat pasted page content as user-supplied evidence. Stop for project brief approval before downstream generation.

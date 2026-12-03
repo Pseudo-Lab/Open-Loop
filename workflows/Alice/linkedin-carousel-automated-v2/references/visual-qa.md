@@ -1,0 +1,3 @@
+# Visual QA
+
+Check four 1080×1080 SVGs in WHAT/WHY/HOW/LEARN MORE order, four square PDF pages, no stale project name, full selected text, cover included, contributor names and links correct, brand geometry intact, no clipping/overlap or unreadable text. Compare caption against the approved brief and renderer data: 90–120 words excluding URLs/names/hashtags, exactly eight hashtags, standard CTA. Review rendered previews at mobile scale. Record unresolved issues and publication approval status. Do not mark untested items passed.
