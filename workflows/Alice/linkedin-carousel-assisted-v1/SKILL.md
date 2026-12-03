@@ -1,9 +1,11 @@
 ---
-name: openloop-content-storytelling
-description: Turn a Pseudo Lab project's GitHub README and project page into a verified English project brief, concise four-slide LinkedIn carousel copy, and a short LinkedIn caption. Use when asked to run the OpenLoop workflow, promote a Pseudo Lab open-source project, or prepare the project's LinkedIn content and review package.
+name: linkedin-carousel-assisted-v1
+description: Archived OpenLoop assisted v1 baseline for source-grounded project briefs, carousel copy and LinkedIn captions with manual Figma design. Use only when the historical v1 workflow is explicitly requested for comparison.
 ---
 
-# OpenLoop — Project-to-LinkedIn Content Skill
+# LinkedIn Carousel Assisted v1 — Archive
+
+**Archive status:** Historical baseline only. For new project production, use `../linkedin-carousel-automated-v2/` when available. The original v1 execution instructions below are preserved for comparison.
 
 Use this skill to prepare **content drafts**, not to publish automatically. Read `references/workflow.md` for execution rules and the matching template in `assets/` before generating each deliverable. For detailed historical rules consult `references/original-master-prompt.md`; where that file conflicts with this skill or `references/workflow.md`, **the latter take precedence**.
 
