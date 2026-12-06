@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "season": 13,
+  "project_name": "OpenLoop",
+  "github_url": "https://github.com/Pseudo-Lab/Open-Loop",
+  "project_page_url": "https://pseudo-lab.com/projects/f19e207c-1c3d-426b-b485-d1744655c7a0?tab=home",
+  "what": {
+    "supporting": "Bringing open-source projects to global audiences."
+  },
+  "why": {
+    "headline": "Global reach needs more than translation",
+    "points": [
+      "Understand and adapt project context",
+      "Keep technical accuracy intact",
+      "Connect readers with contribution paths"
+    ]
+  },
+  "how": {
+    "headline": "Build, standardize, automate with purpose",
+    "points": [
+      "Explore global storytelling formats",
+      "Standardize the content workflow",
+      "Build and test human–AI workflows"
+    ]
+  },
+  "learn_more": {
+    "builders": ["Alice Chang"],
+    "runners": ["Sophie Son", "Maria Kim"],
+    "cta": "Explore • Contribute • Build Together"
+  },
+  "project_image": "inputs/project-cover.png",
+  "selection": {
+    "what_id": "A",
+    "why_id": "B"
+  },
+  "approval": {
+    "brief": "approved",
+    "visual_copy": "approved"
+  }
+}
