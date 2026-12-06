@@ -1,0 +1,52 @@
+{
+  "project": "OpenLoop",
+  "header_sub": "OpenLoop",
+  "repo": "github.com/Pseudo-Lab/Open-Loop",
+  "cards": [
+    {
+      "type": "cover_loop",
+      "tag": "Pseudo Lab · Season 13",
+      "headline": ["What if every", "Pseudo Lab project", "could speak to", "the *world*?"],
+      "center": "OpenLoop",
+      "steps": ["Translate", "Post", "Visual", "QA", "Publish", "Discover", "Contribute"]
+    },
+    {
+      "type": "terminal",
+      "headline": ["A translated post", "*rarely travels far.*"],
+      "cmd": "$ translate project-story.md",
+      "issues": [
+        ["!", "missing project context for new readers"],
+        ["!", "not adapted for a global audience"],
+        ["?", "technical meaning can drift"]
+      ],
+      "chips_title": "What a global story also needs:",
+      "chips": ["Context", "Accuracy", "A path to GitHub"]
+    },
+    {
+      "type": "flow",
+      "big": "15",
+      "big_label": "weeks",
+      "headline": ["to turn manual drafts into a", "*reusable* human–AI workflow."],
+      "steps": [["W2–3", "Build"], ["W5–6", "Curate"], ["W7–9", "Develop"], ["W10–13", "Scale"]],
+      "highlight": 3,
+      "facts": [
+        ["4", "stages, from first drafts to reuse"],
+        ["7", "criteria, from accuracy to reusability"],
+        ["15", "weeks · Oct 2026 – Jan 2027"]
+      ]
+    },
+    {
+      "type": "closing",
+      "headline": ["Not just content:", "a workflow *any*", "*project can reuse.*"],
+      "body": "Four ways to open the loop with us:",
+      "chips": [
+        ["Builder", "help shape the project"],
+        ["Runner", "build, test, document"],
+        ["Participant", "join open sessions"],
+        ["Contributor", "improve it on GitHub"]
+      ],
+      "quote": ["Build manually.", "*Automate with purpose.*"],
+      "cta": "Open sessions · Mondays 18:50 KST · Discord Room-AK"
+    }
+  ]
+}
