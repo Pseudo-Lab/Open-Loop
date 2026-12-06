@@ -47,3 +47,55 @@ Alice의 현재 워크플로인 `linkedin-carousel-automated-v2`로 OpenLoop 프
 ## 정리
 
 사람이 개입한 곳은 프로젝트 페이지 복사, 팀원 영문 이름 확인, 요약 승인, 문구 두 개 선택 정도였고, 나머지 요약 작성, 문구 후보 제안, 렌더, 포스트 작성, 검수는 문서와 스크립트만으로 진행되었습니다. 설치 점검을 앞당기는 것과 표지 이미지·팀원 이름 안내(1~3번)만 보완하면 처음 쓰는 사람이 막히는 지점이 대부분 사라지고, 미리보기 이미지(4번)까지 나오면 다른 팀원도 문서만 보고 같은 품질의 캐러셀을 빠르게 만들 수 있는 워크플로라고 생각합니다.
+
+---
+
+# Week 10 · Sophie's Feedback on Alice's Workflow (English)
+
+## What I Did
+
+I used Alice's current workflow, `linkedin-carousel-automated-v2`, to make a LinkedIn carousel introducing the OpenLoop project (a set of four square images that readers swipe through) along with the post text. I ran it in Claude Code (the route where you download the repo and run it locally) and followed the steps in SKILL.md exactly as written.
+
+The inputs were the four things the workflow requires: the GitHub README, the Pseudo Lab project page URL, the full project page content (which I copied and pasted by hand), and a cover image. I didn't have a cover image, so I used the OpenLoop cover already in Alice's folder (`projects/openloop/inputs/project-cover.png`).
+
+The steps were:
+1. Compare the two sources, write a project summary (project brief), and approve it
+2. Choose the slide wording from the suggested options. For slide 1 (WHAT) I picked "Bringing open-source projects to global audiences." out of four options, and for the slide 2 (WHY) headline I picked "Global reach needs more than translation" out of four options; the rest of the wording was approved as suggested
+3. Generate four SVGs and a PDF with the render script
+4. Write the post text (112 words, 8 hashtags)
+5. Write the QA record
+
+Nothing was actually published.
+
+Results: [Carousel PDF](Result/carousel-final.pdf) · Slide previews [1 WHAT](Result/preview/page-1.png) · [2 WHY](Result/preview/page-2.png) · [3 HOW](Result/preview/page-3.png) · [4 LEARN MORE](Result/preview/page-4.png) · [LinkedIn post](Result/linkedin-post.md) · [Project brief](Result/project-brief.md) · [Final wording and options](Result/visual-content.md) · [Render input data](Result/carousel-data.json) · [QA record](Result/qa-summary.md) · [Sources](Result/source-information.md) · Editable SVGs [01](Result/01-what.svg) · [02](Result/02-why.svg) · [03](Result/03-how.svg) · [04](Result/04-learn-more.svg)
+
+## What Worked Well
+
+- **It reliably stops where a person should decide:** The workflow always stops at three points (approving the project brief, choosing the wording, and final approval to publish), so the split was clear: I checked facts and chose wording, and the AI and scripts handled the repetitive work. It also offers 3–4 wording options and recommends one, which made choosing much easier than writing from scratch.
+- **The rule against making up facts actually works:** Thanks to rules like "never guess names" and "don't present goals as if they were already achieved", the fact that team member names appear only in Korean on the project page wasn't glossed over; it came back to me as a question. While comparing the two sources, it also found and recorded where the README and the project page disagree (the team list, the order of the workflow, and the dates and online/offline format of some weeks), which is useful for fixing the OpenLoop documents themselves.
+- **Fast rendering and polished results:** Once the wording was final, one command produced four SVGs and one PDF in about 18 seconds, and the included check script immediately confirmed "four square images, four PDF pages". The results follow the Pseudo Lab design (colors, fonts, logo, Season 13 mark), with no text cut off or overlapping. Compared with v1, where the design was done by hand in Figma, it takes almost no design time.
+- **Well-organized documents:** The four required inputs, the files to produce at each step, the wording length rules (e.g., a WHY headline of 3–6 words), and the post format (90–120 words, 8 hashtags, a fixed closing line) are all set in templates, so the results should come out in the same format every time. The OpenLoop example data also lets a first-time user see what the finished result looks like in advance.
+
+## Blockers and Suggestions
+
+1. **The setup check only happens at the render step:** The render script needs Python 3.10 or later and Inkscape (a free drawing program that converts SVG to PDF). But the Python my Mac uses by default is Anaconda's 3.8, older than required, and Inkscape wasn't installed at all. So I had to create a separate Python environment just for this job with Python 3.10 (an independent install space that doesn't affect other projects) and install Inkscape with Homebrew before I could render. The README lists the required programs, but gives no install commands (e.g., `brew install --cask inkscape`) and no way to check whether they're already installed. The render script does check for Inkscape when it starts, but by then the brief has been approved and the wording chosen, so getting stuck at that point wastes the time already spent. It would help to check the Python version and Inkscape in step 1 (checking inputs), and to put install commands for each operating system at the top of the README.
+
+2. **At first I didn't understand what the cover image was:** The cover image is a required input, but at first I didn't know what it meant. It is actually the project's main picture, shown in the box on the right of slide 1 (WHAT). I didn't have one, so I reused the OpenLoop cover Alice had included; for any other project I would have been stuck here. It would help to add a one-line explanation and an example to the input instructions, such as "the main picture shown on the right of slide 1; a wide image is recommended (width:height about 2:1); the project page thumbnail or the GitHub README banner works", and to say what to do if there is no image.
+
+3. **English names of team members had to be asked for separately:** The slides and post need English names, but the project page lists most team member names only in Korean, and the README's team table lists only `@Alice`, with the rest marked "TBD". The workflow's rules don't allow guessing names, so I had to confirm the English names separately. Also, the page lists three Runners (손지혜, Woohyun Yun, 김성현) while the final list had two, so I had to decide once more who to include. Adding a "team members' English names and roles" field to the input template (`example-input.md`) would cut down this confirmation step. Filling in the team table in the OpenLoop README would also help.
+
+4. **No preview images to check by eye:** The workflow says to check each rendered slide by eye, but the outputs are only SVGs and a PDF, which are hard to view at a glance. The editable SVGs store text with real font information, so they can look different if those fonts aren't installed on the computer. So I split the PDF into single pages and converted them to PNG images with Inkscape to check them (`Result/preview/`). The older option for choosing a specific PDF page isn't recognized by the current Inkscape 1.4, so I had to find another way. If the render script also produced four PNG previews, checking and sharing (e.g., viewing directly on GitHub) would be much easier.
+
+5. **Small design observations:** The results were clean overall, but a few things stood out when viewed at phone size.
+   - The WHY/HOW headlines and the slide 1 sentence use very tight letter spacing, so words look slightly squeezed together (e.g., "projects to").
+   - The arrow pointing to the next slide sits in a slightly different position on the WHY slide and the HOW slide.
+   - The "RUNNER" label on the last slide stays singular even with two runners.
+   - The GitHub address is included only as a clickable link on page 4 of the PDF and isn't visible as text on the slide. The address is in the post, so it's not a big problem, but it differs slightly from the template description (show the GitHub link on LEARN MORE).
+
+6. **Other:**
+   - Inkscape prints a lot of warning messages while converting to PDF (about the GitHub link address). The result is fine, but at first glance it looks like a failure, so it would help to note in the README that "these warnings can be ignored".
+   - Following the README example saves the results in `output/` inside Alice's workflow folder. This folder is excluded from git, so to share the results you have to copy them elsewhere yourself (this time I moved them into this feedback folder's `Result/`).
+
+## Summary
+
+A person only stepped in to copy the project page, confirm the team members' English names, approve the brief, and choose two pieces of wording; the rest (writing the brief, suggesting wording options, rendering, writing the post, and QA) ran on the documents and scripts alone. If the setup check is moved earlier and guidance on the cover image and team names is added (items 1–3), most of the points where first-time users get stuck would disappear. With preview images as well (item 4), I think this is a workflow other teammates could use to make carousels of the same quality quickly, just by following the documents.

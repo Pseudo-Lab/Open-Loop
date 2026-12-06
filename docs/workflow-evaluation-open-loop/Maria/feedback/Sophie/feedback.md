@@ -35,3 +35,43 @@ Maria의 `project-motion-generator`로 OpenLoop 프로젝트 소개 링크드인
 ## 정리
 
 사람이 개입한 곳은 콘셉트와 스틸 승인, 음원 다운로드, 소리 확인, 팀 정보 입력 정도였고, 나머지는 문서와 스크립트만으로 진행되었습니다. 설치 확인, Python 경로, 시즌 곡 체크(1~3번)만 보완하면 처음 쓰는 사람이 막히는 지점이 대부분 사라지고, 다른 팀원도 문서만 보고 같은 품질의 영상을 재현할 수 있는 워크플로라고 생각합니다.
+
+---
+
+# Week 10 · Sophie's Feedback on Maria's Workflow (English)
+
+## What I Did
+
+I used Maria's `project-motion-generator` to make a LinkedIn motion video introducing the OpenLoop project. The inputs were the OpenLoop GitHub README (goals, milestones, weekly roadmap, workflow) and the Pseudo Lab project page link, with three conditions: "English first", "always include the season, period and roadmap", and "no URLs inside the video". In Claude Code I followed the PLAYBOOK order: I first reviewed and approved the concept, wordplay, scene plan and stills (freeze frames of key scenes), then rendered the full video with `npm run make`.
+
+The repo already had Maria's own OpenLoop video (`projects/openloop`), so I left that folder as it was and made mine in a new folder, `projects/openloop-season13`. This makes it possible to compare how the same project turns out when someone else makes it.
+
+The green dot became "one project story", and I used two wordplays: TRANSLATION → RELATION (beyond translation: relations) and VIEWERS → REVIEWERS (global viewers becoming GitHub reviewers). The season, period and roadmap appear under "Season 13 · 15 weeks" in the order KICKOFF (10/5) → BUILD → CURATE → DEVELOP → SCALE → GRAND GATHERING (1/9).
+
+Results: [Final video](Result/OpenLoop-Season-13_final.mp4) (35.2 s, with music) · [LinkedIn post](Result/OpenLoop-Season-13_linkedin-post.txt) · [Thumbnail](Result/OpenLoop-Season-13_thumbnail.png) · [Scene overview](Result/OpenLoop-Season-13_review.png) · [Video guide](Result/OpenLoop-Season-13_GUIDE.md) · [QA report](Result/OpenLoop-Season-13_REPORT.md)
+
+## What Worked Well
+
+- **Clear process:** The order (check inputs → concept → approve stills → render → music → post) is laid out the same way in the PLAYBOOK and the skill document, so even a first-time user always knows which step they are on. Checking stills before the full render was especially useful: when the direction was wrong, fixing it cost almost nothing.
+- **Broad automation:** A single `npm run make` rendered the video, checked the loop seam (whether the first and last frames match), checked that no text sat too close to the screen edges, lined up the music start and the ending sound, measured loudness, and created the video guide and delivery folder. Rendering took about one minute, and every measurement (ending sound off by 13 ms, loudness −15.8 LUFS) was within the standard. I only had to focus on judgments that need watching and listening.
+- **Easy-to-edit structure:** The code that draws the scenes (`film.ts`) is separate from the table that sets how many seconds each section is shown (`timeline.ts`). Feedback such as "too fast" or "it moves on before I can read it" can be fixed by changing numbers in the table, without touching the scene code. Another table shows where to make the change for each type of feedback.
+- **Clear standards and documentation:** The wordplay rules (it must work just by removing or adding letters, and be a phrase that could plausibly exist) are clear, so it was easy to judge whether an idea was good. Cautions such as music licensing and font substitution are written down in advance, and the automatically generated video guide can be used right away to explain the video to teammates who are less comfortable with English.
+
+## Blockers and Suggestions
+
+1. **Installation check:** My laptop didn't have Node.js, so even the command that checks whether all the required programs are installed (`npm run doctor`) wouldn't run. That check command is itself built with Node, so it can't tell you that Node, the very first requirement, is missing. I could only start after installing Node, the packages and the browser used for rendering. It would help to list the prerequisites at the very top of the README (Node 20 or later, ffmpeg, and the Python packages librosa, numpy and pillow).
+
+2. **Rendering stops when there are two Pythons:** This tool makes the video with Node and handles the scene overview image and music analysis with Python. My Mac, however, had two Pythons: the Anaconda Python I had always used (with the needed packages installed), and a Homebrew Python that was installed along with Node (without those packages). When the computer runs `python3`, it searches a preset list of folders (PATH) from the front and uses the first Python it finds. After Node was installed, the Homebrew folder moved toward the front of that list, so the Python without the packages was picked, and the render stopped at the scene-overview step with a "Pillow package not found" error. Something that worked in earlier steps suddenly failed depending on terminal settings, so the cause was hard to find. I fixed it by putting the Anaconda folder at the front of the list. If the check command also showed which Python is being used (its path), or if there were a setting to choose the Python directly, this problem would be easy to spot right away.
+
+3. **Season track:** I understood that, because of music licensing, each person has to download the background music file (`music/season-track.mp3`) themselves. But I only found this out at the render step, so my first result was a silent video. After getting the track, I ran the render again to add the music. Adding "Have you downloaded the season track?" to the input check (PLAYBOOK §0) would let this be done in one pass.
+
+4. **Sharing results:** The whole `out/` folder where results are saved is excluded from git, so the video, guide and thumbnail are not uploaded to git. This time too, I copied the result files by hand into this feedback folder's `Result/`. An option to copy the results to a chosen folder would automate sharing as well.
+
+5. **Other:**
+   - A naming rule for folders would help when making a second version or a Korean version of an existing project (e.g., `openloop-v2`, `openloop-ko`).
+   - Team member names were left blank in the draft post, so I filled them in at the end. It would be good to collect the team members in the input step as well.
+   - There was a lot of required information, so the video came to 35.2 seconds, slightly over the standard (around 30 seconds). A guide on what to cut when there is a lot of information (e.g., show only stage names in the roadmap and move dates to the end card) would make that decision faster.
+
+## Summary
+
+A person only stepped in to approve the concept and stills, download the music, check the sound, and enter team information; everything else ran on the documents and scripts alone. If the installation check, the Python path and the season-track check (items 1–3) are improved, most of the points where first-time users get stuck would disappear. I think this is a workflow that other teammates could use to reproduce videos of the same quality just by following the documents.
