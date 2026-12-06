@@ -1,17 +1,24 @@
-# Week 10 · Maria's Feedback on Alice's Workflow
+# Week 10 · Maria's feedback on Alice's workflow
 
-<!-- Describe in prose which inputs you ran it with, what worked and where you got stuck. Link files you uploaded to Result/ for concrete examples. -->
+Outputs: [Result/](Result/) — [carousel PDF](Result/output/carousel-final.pdf), [preview](Result/preview/contact_sheet.png), [LinkedIn post](Result/linkedin-post.md), [QA summary](Result/qa-summary.md)
 
-**Inputs and environment.** I ran `linkedin-carousel-automated-v2` in Claude Code, repository-based (2026-12-06, commit `b77f8a9`). The target project was OpenLoop. Inputs were the GitHub README, the project page text, and the cover image from the existing fixture (`projects/openloop/inputs/project-cover.png`). The workflow asks for the page content to be copied by hand; this time I captured the page text with the app's built-in browser and had a person check it. That deviates from the rule, so I noted it in [project-brief.md](Result/project-brief.md).
+## 1. Workflow execution experience
 
-**What worked.** The approval gates (brief → WHAT/WHY selection → render → final approval) are clear, so it was obvious what a person needed to decide at each step. Picking one of three WHAT and three WHY options made decisions quick, and the chosen wording was frozen as-is in [visual-content.md](Result/visual-content.md) and [carousel-data.json](Result/carousel-data.json). The JSON schema kept the data format stable, and once dependencies were installed, a single `render-carousel.py` run produced four SVGs and a PDF. `validate-carousel.py` also passed ([output/](Result/output/), [preview](Result/preview/contact_sheet.png)). The brand layout is solid, and the selected copy fit without clipping or overlap. The caption template has specific rules for length, CTA and hashtags, so the first draft already met them: 111 words and 8 hashtags ([linkedin-post.md](Result/linkedin-post.md)).
+- Tested the `linkedin-carousel-automated-v2` workflow using OpenLoop as the common test project in Claude Code on macOS.
+- Used the GitHub README, the project page text, and the existing fixture cover image as inputs. The page text was captured with a browser and checked by a person instead of being copied by hand.
+- Completed human review checkpoints in order: brief approval → selecting one of three WHAT/WHY options → rendering → final approval.
+- Installed Inkscape separately through Homebrew to generate the PDF. Rendering printed many URI warnings that look like failures.
+- A single `render-carousel.py` run produced four SVGs and a PDF, and `validate-carousel.py` passed. The caption met the criteria on the first draft (111 words, 8 hashtags).
+- Visual review found that the GitHub link is not shown on card 4 and the team names are small.
 
-**Where I got stuck.**
+## 2. Recommendations for improvement
 
-1. **Inkscape is required.** Making the PDF needs the Inkscape CLI, so I had to install the whole app through Homebrew. For a first-time user this is the biggest barrier. Rendering also prints several "URI is not an absolute file URI" warnings; they are not failures but look like them. One line in the README saying these warnings are safe to ignore would help.
-2. **The GitHub link is not visible on card 4.** The `visual-content.md` spec says the LEARN MORE card should show the Project Link, but the renderer only embeds the URL as a link target and does not display it. Either the template or the renderer should be aligned with the other.
-3. **Mobile readability.** The BUILDER/RUNNER names on card 4 are too small to read comfortably at mobile size. `visual-qa.md` asks for a mobile-size check, but the automated checks have no minimum font size.
-4. **No preview tool.** `validate-carousel.py` only checks page count and size. To actually look at the result, a person has to open the SVGs or convert them to PNG. I made a contact sheet by hand this time; having one built in would make QA much faster.
-5. **A cover image is required.** The workflow cannot proceed without a cover, but there is no guidance on where to get one. I reused the existing fixture image.
+- **Lower the setup barrier:** Improve the Inkscape installation guide and state in the README that the URI warnings during rendering are safe to ignore.
+- **Align spec and renderer:** Make the GitHub link visible on the LEARN MORE card by aligning the template and the renderer.
+- **Check mobile readability:** Add a minimum font size to the automated checks.
+- **Provide previews by default:** Generate PNG previews and a contact sheet after rendering to speed up visual QA.
+- **Guide the cover image:** Explain where to get the cover image and how to prepare it.
 
-**Summary.** It was fast because the output was good on the first try. After choosing the copy, one render produced four SVGs and a PDF with no fixes needed, and the caption met the criteria on the first draft, so there was almost no back-and-forth reworking the output. The approval-step design and deterministic rendering are solid enough to reuse on other projects as they are. The next priorities look like the install barrier (Inkscape), the gap between spec and renderer (link display), and automating visual QA.
+## 3. Overall assessment
+
+The workflow felt fast because the output was good on the first try. After choosing the copy, the carousel and caption were complete with no fixes, so there was almost no back-and-forth. The approval-step design and deterministic rendering (the same input always gives the same output) are solid enough to reuse on other projects as they are. Lowering the setup barrier and automating visual QA would make it accessible to many more people.
