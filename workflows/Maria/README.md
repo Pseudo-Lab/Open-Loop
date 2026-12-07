@@ -1,3 +1,5 @@
-# Maria — OpenLoop workflows
+# Maria — OpenLoop Workflows
 
-Reserved for Maria's reusable workflow components. The existing [Maria workspace](../../Maria/) remains in place pending team migration review.
+Maria의 OpenLoop 작업 공간입니다.
+
+- [project-motion-generator](project-motion-generator/) — Pseudo Lab 프로젝트 소개 모션 영상 생성 워크플로
