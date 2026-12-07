@@ -1,0 +1,28 @@
+[𝗢𝗽𝗲𝗻𝗟𝗼𝗼𝗽 | 𝗦𝗲𝗮𝘀𝗼𝗻 𝟭𝟯] TRANSLATION. Drop four letters, add one, and it's RELATION. 🔄
+
+Meet 𝗢𝗽𝗲𝗻𝗟𝗼𝗼𝗽, a Pseudo Lab community project building a reusable human–AI workflow that brings Korean open-source project stories to global audiences.
+
+Going global takes more than translation. It takes context, technical accuracy and a clear path from reading a story to contributing on GitHub. We call it OpenRel: open source relations.
+
+🔄 The loop
+Blog → LinkedIn post → LinkedIn visual → Review → Publish → Contribute, then the next project reuses the same loop.
+
+🗓️ Season 13 · 15 weeks · Mondays, Oct 5, 2026 – Jan 9, 2027
+- W01 Kickoff
+- W02–03 BUILD: build manually and compare content formats
+- W05–06 CURATE: standardize what works into steps, templates and QA criteria
+- W07–09 DEVELOP: automate with purpose in a shared repo (Codex or Claude Code)
+- W10–13 SCALE: document it and test whether others can reproduce it
+- W15 Grand Gathering
+
+🎯 Our goal: an OpenLoop Toolkit that any Pseudo Lab project can reuse, so global viewers can become GitHub reviewers.
+
+🔗 GitHub: https://github.com/Pseudo-Lab/Open-Loop
+🔗 Project Page: https://pseudo-lab.com/projects/f19e207c-1c3d-426b-b485-d1744655c7a0?tab=home&doc=835e553a-0a06-40e0-be28-bf5517c07c08
+
+👥 Talk to the Team: Alice (Builder) · Maria (Runner) · Sophie (Runner)
+
+𝘌𝘹𝘱𝘭𝘰𝘳𝘦. 𝘊𝘰𝘯𝘵𝘳𝘪𝘣𝘶𝘵𝘦. 𝘉𝘶𝘪𝘭𝘥 𝘛𝘰𝘨𝘦𝘵𝘩𝘦𝘳.
+
+#PseudoLab #Season13 #OpenSource #OpenSourceCommunity #DevRel #ContentStrategy #AIWorkflow #GlobalCommunity
+Music: alexrockbeat via Pixabay
