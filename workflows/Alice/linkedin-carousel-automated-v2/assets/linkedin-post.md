@@ -58,7 +58,7 @@ Word-count ranges are flexible guidance, not additive minimums. Prioritize clari
 - Explain the problem or motivation behind the project.
 - Highlight three key activities or methods.
 - Reference project goals only when supported by the project brief.
-- Include both verified project URLs.
+- Include both verified project URLs in full. The GitHub URL must match the slide 4 PDF link.
 - Include current contributors and their roles.
 - Encourage readers to explore the project.
 - Maintain consistency with the **approved final copy** and the four-page PDF carousel.
@@ -159,7 +159,7 @@ Meet 𝗣𝗥𝗢𝗝𝗘𝗖𝗧 𝗡𝗔𝗠𝗘, [About 15–25 words introdu
 
 **Requirements:**
 - Include all verified current contributors.
-- Preserve official English spellings.
+- Preserve official English spellings. Have the builder check romanization against the exported carousel.
 - List Builders before Runners.
 - Use verified LinkedIn @mentions when available.
 - Otherwise, use plain-text names or the approved name-based hashtag format.
