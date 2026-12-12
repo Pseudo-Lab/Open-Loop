@@ -13,6 +13,19 @@ Alice's active OpenLoop workflow: verified project details → human-selected En
 
 For a skill-capable chat, upload the ZIP, enable it, and ask to run LinkedIn Carousel Automated v2. For a coding agent, open this workflow directory and prompt: "Read SKILL.md and execute the workflow, including all approvals." Both routes use the same instructions, assets and scripts. Script execution and dependencies vary by platform; if unavailable, switch to repository execution. ChatGPT/Claude cross-platform rendering still needs member testing.
 
+## Check render dependencies before starting
+
+For repository-based runs, check the renderer in the same terminal you will use for the workflow. Do this before collecting inputs or starting brief and copy approvals.
+
+```sh
+python --version
+inkscape --version
+```
+
+Use Python 3.10 or later and make sure the Inkscape command prints its version. If you use `python3` to check Python, use that same command for the remaining steps. If either command fails or Python is older than 3.10, set up [Python](https://www.python.org/downloads/) or [Inkscape](https://inkscape.org/release/), then rerun the checks. The renderer needs the Inkscape CLI on PATH.
+
+If your environment cannot run the renderer, decide where rendering will happen before starting the brief. You can transfer the approved Markdown and JSON, along with the cover image, to a compatible local environment.
+
 ## Required inputs
 
 1. GitHub repository URL.
@@ -34,7 +47,13 @@ Python 3.10+; install requirements using `python -m pip install -r requirements.
 python scripts/render-carousel.py projects/openloop/carousel-data.json --output output/openloop
 ```
 
-The example requires its cover file; supply it if not included. Run the validator and inspect previews before publication. Agent environments that cannot install dependencies or run Inkscape can generate approved Markdown/JSON and transfer those to a capable local environment.
+The example requires its cover file; supply it if not included. The Week 10 peer runs reported Inkscape URI warnings about the GitHub link while producing a usable PDF. After a successful render, validate the generated files:
+
+```sh
+python scripts/validate-carousel.py output/openloop
+```
+
+Check all four pages visually and verify the GitHub link in the PDF. If the renderer exits with an error, the PDF is missing, or validation fails, resolve the issue before treating the export as complete. Agent environments that cannot install dependencies or run Inkscape can generate approved Markdown/JSON and transfer those to a capable local environment.
 
 ## Expected deliverables
 
