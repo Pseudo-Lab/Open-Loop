@@ -2,11 +2,13 @@ CROSS-DOCUMENT QA
 
   PASS  repo link in brief  (github.com/Pseudo-Lab/Open-Loop)
   PASS  repo link in post  (github.com/Pseudo-Lab/Open-Loop)
-  PASS  card numbers are in the brief  (4, 7, 1, 15)
+  PASS  card numbers match key_numbers exactly  (4, 7, 1, 15)
   PASS  brief conflicts all resolved (→)
-  PASS  team confirmed by a person  (set team_confirmed_by_human: true in the brief after checking names)
+  PASS  team confirmed by a person
+  PASS  card headlines are distinct
   PASS  caption body 90–120 words  (101 words)
   PASS  caption does not repeat slide headlines
+  PASS  caption lines are not near-copies of headlines
   PASS  all links are https  (2 links)
   PASS  carousel document title set
 
