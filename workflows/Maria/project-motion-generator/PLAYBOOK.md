@@ -10,6 +10,16 @@
 | 영상 언어 | 영문 먼저, 국문은 별도 버전 | 말장난은 언어마다 새로 찾음 (직역 금지) |
 | 꼭 들어갈 정보 | 시리즈 맥락, 기간, 결과물 | 영상엔 핵심만, 나머지는 본문으로 |
 | 링크 | GitHub, 프로젝트 페이지 | **영상에 URL 넣지 않음**, "Link in post ↓" |
+| 팀 구성 | Builder·Runner 이름 | 포스트 본문 멘션용. 비워 두면 마지막에 직접 채워야 함 |
+| 시즌 곡 | `music/season-track.mp3`를 받아 뒀는지 | 없으면 **무음 영상만** 나옴 → 기획 전에 `npm run doctor`로 확인 (△ 표시면 없음) |
+
+**폴더 이름(slug) 규칙:** 프로젝트 이름을 소문자·하이픈으로 (`openloop`). 같은 프로젝트의 다른 버전은 뒤에 붙임: 국문 `-ko`, 다시 만든 버전 `-v2`, 다른 사람이 만든 버전 `-<이름>` (예: `openloop-ko`, `openloop-v2`, `openloop-sophie`). 기존 폴더는 덮어쓰지 않는다.
+
+**꼭 넣을 정보가 많아 30초를 넘길 때 줄이는 순서:**
+1. 로드맵은 단계 이름만 (날짜·세부 내용은 포스트 본문으로)
+2. 기간·날짜는 엔드카드 한 줄로 모음
+3. 말장난은 2개까지 (3개면 하나를 뺌)
+4. 그래도 길면 맥락(시리즈·왜) 장면의 홀드를 줄임. 말장난 뒤 읽기 홀드는 줄이지 않는다
 
 ## 1. 기획 (콘셉트 + 비트맵)
 1. **점 하나가 모든 장면을 잇는다.** 녹색 점(#16A774)이 프로젝트의 핵심 단위를 상징하게 정한다 (지식 그래프 → 노드).
@@ -22,7 +32,7 @@
 ```bash
 npm run new -- <slug>          # _template 복사
 # film.ts: 장면 / timeline.ts: 구간별 보여줄 시간 / project.ts: copy·stills·music.hit
-npm run build -- <slug> && npm run stills -- <slug> <slug> && python3 scripts/sheets.py out/<slug>
+npm run build -- <slug> && npm run stills -- <slug> stills && python3 scripts/sheets.py out/<slug>
 ```
 - 모든 화면은 `t`로만 계산 (상태·타이머·Math.random 금지). 그래서 어떤 프레임이든 즉시 뽑힘.
 - 말장난은 `buildMorph()`: 접두어 삭제형은 `keepFrom`, 단어 삽입·글자 맞바꾸기는 `explicit` 짝 지정 (LCS는 의도와 다른 글자를 짝지을 수 있음).
@@ -44,6 +54,8 @@ npm run build -- <slug> && npm run stills -- <slug> <slug> && python3 scripts/sh
 ```bash
 npm run make -- <slug>    # build → stills → video(4병렬) → music → REPORT.md
 ```
+- 결과를 공유할 폴더가 있으면 `--copy-to <폴더>`: 전달 폴더(영상·썸네일·포스트·장면 모음·GUIDE·REPORT)를 그대로 복사 (`out/`은 git 제외).
+- Python이 여러 개인 컴퓨터는 `PYTHON=<python 경로>`로 지정 (doctor가 지금 쓰는 경로를 보여 줌).
 - 시즌 곡: `music/season-track.mp3` (Pixabay, 재배포 금지 → git에 올리지 않음). 곡을 바꾸면 `python3 scripts/analyze-music.py music/season-track.mp3` 한 번.
 - 엔딩 sting(사운드 로고)은 코드로 작곡 (`engine/audio`). 레–파#–라 → 높은 레 착지. 곡의 키·템포로 자동 조옮김.
 - 곡 시작 지점은 `align-music.py`가 자동 선택: sting 착지가 강박 위 + 곡의 풀 사운드가 `project.music.events` 근처.
