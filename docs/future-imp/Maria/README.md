@@ -18,6 +18,11 @@ I applied improvements to [project-motion-generator](../../../workflows/Maria/pr
 
 **Bug found while testing:** `doctor` reported installed packages and fonts as missing whenever the folder path contained a space (e.g. `Application Support`), because the root path was read from a URL with `%20` in it. The same code produced `/C:/...` paths on Windows, which may have added to Alice's setup failures. It now uses `fileURLToPath`, and projects are loaded through a file URL.
 
+**Bugs found on a real Windows machine** (fixed in `18804c2`):
+- `npm run make` always failed at the end of the music stage. The audio check built a Python script with the video path written inside a string, and Python read the `\U` in `C:\Users\...` as an escape character (`SyntaxError`). `final.mp4` was already mixed, but the report, `GUIDE.md` and the delivery folder were never made. The path is now passed as an argument. This never showed on macOS because its paths have no `\`.
+- `check-setup.ps1` missed the Microsoft Store `python` shortcut and suggested `pip install`, which can't work there. The shortcut prints nothing, so the check now looks at where the command lives instead of what it prints.
+- README setup stopped twice in a fresh PowerShell: Windows' default execution policy blocks `npm` (`npm.ps1 cannot be loaded`), and Windows PowerShell 5.1 can't parse `&&`. The README now gives the one-time fix (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or `npm.cmd`), a PowerShell line using `;` and `if ($?)`, and a tip to clone into a short path such as `C:\dev` (a deep folder hit the 260-character path limit).
+
 ## How it was tested (macOS)
 
 - `sh scripts/check-setup.sh` with no Node on `PATH` → reports "Node.js 없음" with the install command.
@@ -28,13 +33,22 @@ I applied improvements to [project-motion-generator](../../../workflows/Maria/pr
 
 - After the Windows changes: full render again (loop seam OK, 6 files copied), the ending sting render, and the music-stage Python scripts (`sting-landing.py`, `align-music.py`) run through `PYTHON`.
 
-Not tested: a real Windows machine (no PowerShell or Windows here), and mixing with the actual season track (it can't be in git).
+## How it was tested (Windows)
+
+On Windows 11 Home with Windows PowerShell 5.1, the Korean code page (CP949) and a Korean user folder name in the path, starting with no Node, Python or ffmpeg:
+
+- `check-setup.ps1` with nothing installed → Korean output displays correctly; Node, npm packages and ffmpeg reported missing with the `winget` commands; exit 1.
+- Installed everything with the `winget` commands from the README table, then `check-setup.ps1` → all OK, followed by a passing `npm run doctor`.
+- `PYTHON` set to the Microsoft Store shortcut → the pre-check reports it and says to install real Python.
+- `npm run typecheck` passes. The new README PowerShell line runs in PowerShell 5.1.
+- `npm run make -- openloop --copy-to "..\copy test\Result"` → full render (2,965 frames, loop seam OK), 6 files copied to a relative path with a space.
+- Music, with the season track and brand sting added locally: `analyze-music.py` gives the same `season.json` as the committed one, and `sting-landing.py` measures the brand sting at 0.908 s. `npm run make` then finishes for `openloop` (composed sting: landing error 13 ms, -15.9 LUFS, true peak -1.5 dB) and `science-agent` (brand sting file: 5 ms, -16.7 LUFS, -1.5 dB). Both final videos were opened and confirmed.
+
+This covers future improvements A (verify the Windows path end to end) and D (test the final music mix) from the earlier list.
 
 ## Future improvements (not done this week)
 
 | # | Improvement | From | Why deferred | Next step |
 |---|---|---|---|---|
-| A | Verify the Windows path end to end | Alice | Windows fixes are in place but no Windows machine was available to run them | Re-run OpenLoop on Windows (Claude Code or Codex) and fix where it stops |
 | B | Plan and review storyboards with nothing installed | Alice | The preview player needs Node and esbuild to build | Publish a built `index.html` per project so reviewers can open it directly |
 | C | One-command installer | Alice | Installing Node, ffmpeg and Python needs admin rights and differs by OS | Keep the pre-check; consider `brew bundle` / `winget import` files |
-| D | Test the final music mix | Sophie | Needs the season track, which can't be in git | Run once with the track downloaded |
