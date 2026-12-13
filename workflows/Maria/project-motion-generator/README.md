@@ -40,21 +40,26 @@ npm install && npx playwright install chromium && npm run doctor
   모든 스크립트(`npm run make`, `npm run doctor`)가 이 Python을 씁니다.
 - `Missing script: "doctor"`가 뜨면 이 폴더 밖에서 실행한 것입니다. `pwd`로 확인하세요.
 
-**2. Claude에게 맡기기 (추천 — 기본 사용법)**
+**2. Codex 또는 Claude Code로 영상 만들기**
 
-**반드시 이 폴더를 작업 폴더로 열어야 합니다.** `CLAUDE.md`와 `.claude/skills/project-motion`은 작업 폴더 기준으로 불러와지므로, 다른 데서 열면 **아무 경고 없이** 로드되지 않습니다.
-```bash
-cd project-motion-generator && claude      # IDE·데스크톱 앱이면 이 폴더를 열기
+**Codex**에서 작업 폴더를 선택할 때는 복제한 `Open-Loop` 안의 **`workflows/Maria/project-motion-generator`** 폴더를 열고 새 대화를 시작하세요. 터미널에서는 1단계에서 이동한 폴더에서 `codex`를 실행하면 됩니다. Codex는 이 폴더의 [AGENTS.md](./AGENTS.md)를 자동으로 읽습니다.
+
+새 대화에서 이렇게 물어보세요.
+
+```text
+이 프로젝트에서 전체 렌더 전에 무엇을 승인받아야 해?
 ```
-> **Codex·ChatGPT를 쓴다면:** 이 폴더를 작업 폴더로 열면 `AGENTS.md`(Claude의 `CLAUDE.md`와 같은 지침)가 자동으로 읽힙니다. 아래 요청 틀은 똑같이 쓰면 됩니다. 렌더(`npm run make`)는 Node·ffmpeg·Python이 깔린 내 컴퓨터에서 돌려야 하니, 웹 채팅만 쓴다면 기획·스틸 확인까지 하고 렌더는 로컬에서 하세요.
 
-제대로 걸렸는지 한 줄로 확인:
+**스틸 이미지 4장을 먼저 보여 주고 사용자 승인을 받은 뒤 전체 영상을 렌더한다**는 답이 나오면 지침이 적용된 것입니다.
+
+**Claude Code**도 같은 폴더에서 `claude`를 실행하세요. Claude Code는 `CLAUDE.md`와 `.claude/skills/project-motion`을 읽습니다. 아래 질문으로 스킬을 확인하세요.
+
 ```
 지금 쓸 수 있는 스킬 중에 project-motion 있어? 이름 그대로 알려줘.
 ```
 이름이 **정확히 `project-motion`**이어야 합니다. `pseudolab-project-motion` 같은 다른 이름이 나오면 폴더 밖에서 열었거나, 계정에 남아 있는 **예전 버전 스킬**이 대신 걸린 것입니다 — 그 경우 옛 레포 이름(`pseudolab-motion`)을 들고 엉뚱한 설치 안내를 하니, 폴더를 다시 확인하고 예전 스킬은 지우세요.
 
-그 다음 아래 틀로 요청합니다. **다섯 가지를 처음에 같이 주면** 되묻지 않고 바로 기획에 들어갑니다.
+두 도구 모두 아래 틀로 요청합니다. **다섯 가지를 처음에 같이 주면** 되묻지 않고 바로 기획에 들어갑니다. 웹 채팅만 쓴다면 기획과 스틸 검토를 진행하고, 전체 렌더(`npm run make`)는 1단계의 점검을 마친 로컬 환경에서 실행하세요.
 ```
 <프로젝트 README 링크 또는 계획서 붙여넣기>
 
