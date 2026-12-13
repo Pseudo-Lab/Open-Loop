@@ -1,16 +1,18 @@
 """Pseudo Lab card news engine.
-Usage:  python3 pipeline/build.py examples/<project>   (folder must contain content.json; optional tokens.json overrides brand)
-Templates (set "type" per card in content.json):
-  cover_footprints, cover_device   - covers
-  compare                          - side-by-side sim vs. real style comparison
+Usage:  python3 pipeline/build.py <project-folder>   (any folder with content.json; optional tokens.json overrides brand)
+        Windows: python pipeline\\build.py <project-folder>
+Templates (set "type" per card in content.json; limits in LIMITS below and in templates/visual-content.md):
+  cover_loop, cover_footprints, cover_device, cover_harness   - covers
+  plus_list                        - problem as "base + what's missing = result"
   terminal                         - "pain points" in a terminal window + chips
-  stat                             - big number + A/B/C/D x 2-column grid + hypothesis
-  flow                             - big number + step timeline + 3 key facts
+  flow                             - big number + step timeline + up to 3 key facts
   closing                          - 4 or 6 chips + quote + CTA (adaptive layout)
-content.json (copy)  +  tokens.json (brand)  ->  templates  ->  SVG (figma/, render/)  ->  PNG  ->  QA report
-Markup: *text* in any string = italic accent.
+  compare, stat                    - PROJECT-SPECIFIC (Sim2Real drawings and grid), not reusable yet
+content.json (copy)  +  tokens.json (brand)  ->  input check  ->  templates  ->  SVG (figma/, render/)  ->  PNG  ->  QA report
+Markup: *text* in any string = bold accent color.
+Browser: Playwright's Chromium by default. If it can't be downloaded, set CHROME_PATH to an installed Chrome/Chromium.
 """
-import base64, html, json, pathlib, re, asyncio, sys
+import base64, html, json, os, pathlib, re, asyncio, sys
 from PIL import Image
 try:
     from playwright.async_api import async_playwright
@@ -20,8 +22,8 @@ except ImportError:          # SVGs still build; PNG/PDF and the overflow check 
 KIT = pathlib.Path(__file__).resolve().parent
 ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else KIT   # project folder with content.json
 FONTS = MONO_FONTS = SANS_FONTS = KIT / "fonts"   # bundled woff2 files (SIL Open Font License)
-T = json.loads(((ROOT / "tokens.json") if (ROOT / "tokens.json").exists() else (KIT / "tokens.json")).read_text())
-C = json.loads((ROOT / "content.json").read_text())
+T = json.loads(((ROOT / "tokens.json") if (ROOT / "tokens.json").exists() else (KIT / "tokens.json")).read_text(encoding="utf-8"))
+C = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 W, H, M = T["size"]["w"], T["size"]["h"], T["size"]["margin"]
 K = T["color"]
 SERIF, SANS = T["font"]["serif"], T["font"]["sans"]
@@ -87,13 +89,13 @@ def header():
     sc = 34 / 41  # official vector wordmark (207x41) scaled to 34px high
     return (wordmark(M, 90, sc, K["text_on_dark"])
             + f'<rect x="{M + 192}" y="92" width="2" height="32" fill="{K["text_on_dark"]}" opacity="0.5"/>'
-            + t(M + 212, 119, C.get("header_sub", "Sim2Real"), 28, K["text_on_dark"], SANS, 500, op=0.9))
+            + t(M + 212, 119, C.get("header_sub", C["project"]), 28, K["text_on_dark"], SANS, 500, op=0.9))
 
 
 def wordmark(x, y, scale, color):
     """inline the official 'pseudo lab' vector wordmark -> stays sharp and imports into Figma as vector paths"""
     import re as _re
-    src = (KIT / T["assets"]["wordmark_svg"]).read_text()
+    src = (KIT / T["assets"]["wordmark_svg"]).read_text(encoding="utf-8")
     paths = "".join(f'<path d="{d}"/>' for d in _re.findall(r'<path d="([^"]+)"', src))
     return f'<g id="logo" transform="translate({x} {y}) scale({scale:.4f})" fill="{color}">{paths}</g>'
 
@@ -409,6 +411,86 @@ def tpl_cover_harness(c, n):
     b.append(footer(n))
     return b
 
+# ---------------------------------------------------------------- input check (runs before anything is drawn)
+# Per-template limits. A list outside its range breaks the layout (text runs off the panel or items are dropped),
+# so build.py stops with a clear message instead of drawing a broken card. Keep in sync with templates/visual-content.md.
+COVER = {"lists": {"headline": (1, 4)}, "chars": {"tag": 40}}
+LIMITS = {
+    "cover_loop":       {"required": ["tag", "headline", "center", "steps"], **COVER,
+                         "lists": {"headline": (1, 4), "steps": (3, 7)}},
+    "cover_footprints": {"required": ["tag", "headline", "panel_left", "panel_right", "panel_caption"], **COVER},
+    "cover_device":     {"required": ["tag", "headline", "device", "model_chip", "caption"], **COVER},
+    "cover_harness":    {"required": ["tag", "headline", "core", "ring", "parts"], **COVER,
+                         "lists": {"headline": (1, 4), "parts": (5, 5)}},
+    "plus_list":        {"required": ["headline", "base", "base_note", "items", "result"],
+                         "lists": {"headline": (1, 3), "items": (1, 4)}, "pairs": ["items"]},
+    "terminal":         {"required": ["headline", "cmd", "issues", "chips_title", "chips"],
+                         "lists": {"headline": (1, 3), "issues": (1, 3), "chips": (1, 6)}, "pairs": ["issues"]},
+    "flow":             {"required": ["big", "big_label", "headline", "steps", "highlight", "facts"],
+                         "lists": {"headline": (1, 2), "steps": (2, 5), "facts": (0, 3)}, "pairs": ["steps", "facts"],
+                         "chars": {"big": 4}},
+    "closing":          {"required": ["headline", "body", "chips", "quote", "cta"],
+                         "lists": {"headline": (1, 3), "quote": (1, 2)}, "pairs": ["chips"]},
+    "compare":          {"required": ["headline", "left_label", "left_caption", "right_label", "right_caption"],
+                         "lists": {"headline": (1, 3)}, "project_specific": "Sim2Real robot drawings"},
+    "stat":             {"required": ["big", "headline", "body", "rows", "cols", "result", "hypothesis"],
+                         "lists": {"headline": (1, 2), "body": (1, 2), "rows": (4, 4), "cols": (2, 2)}, "pairs": ["rows"],
+                         "project_specific": "Sim2Real A–D × SIM/REAL grid"},
+}
+
+
+def validate(content):
+    """Return (errors, warnings). Errors stop the build; warnings are printed and the build goes on."""
+    errors, warnings = [], []
+    for key in ("project", "repo", "cards"):
+        if key not in content:
+            errors.append(f"content.json: missing \"{key}\"")
+    for i, c in enumerate(content.get("cards", []), 1):
+        where = f"card {i} ({c.get('type', '?')})"
+        lim = LIMITS.get(c.get("type"))
+        if lim is None:
+            errors.append(f"{where}: unknown type. Use one of: {', '.join(LIMITS)}")
+            continue
+        missing = [f for f in lim["required"] if f not in c]
+        if missing:
+            errors.append(f"{where}: missing field(s) {', '.join(missing)}")
+            continue
+        for f, (lo, hi) in lim.get("lists", {}).items():
+            n = len(c[f]) if isinstance(c[f], list) else -1
+            if n < 0:
+                errors.append(f"{where}: \"{f}\" must be a list")
+            elif not lo <= n <= hi:
+                need = str(lo) if lo == hi else f"{lo}–{hi}"
+                errors.append(f"{where}: \"{f}\" has {n} item(s); this template takes {need}")
+        for f in lim.get("pairs", []):
+            if isinstance(c[f], list) and any(not isinstance(x, list) or len(x) != 2 for x in c[f]):
+                errors.append(f"{where}: every item in \"{f}\" must be a pair [\"…\", \"…\"]")
+        for f, mx in lim.get("chars", {}).items():
+            if len(str(c[f])) > mx:
+                errors.append(f"{where}: \"{f}\" is {len(str(c[f]))} characters; max {mx}")
+        if lim.get("project_specific"):
+            warnings.append(f"{where}: project-specific template ({lim['project_specific']}). "
+                            "Check the drawing fits this project, or pick another template.")
+        t_ = c["type"]
+        if t_ == "closing" and (not isinstance(c["chips"], list) or len(c["chips"]) not in (4, 6)):
+            errors.append(f"{where}: \"chips\" must have 4 or 6 items (2-column grid)")
+            continue
+        if t_ == "closing" and len(c["chips"]) == 6 and len(c["headline"]) > 2:
+            errors.append(f"{where}: with 6 chips the headline can have at most 2 lines (the panel would cover the CTA)")
+        if t_ == "flow":
+            if not (isinstance(c["highlight"], int) and 0 <= c["highlight"] < len(c["steps"])):
+                errors.append(f"{where}: \"highlight\" must be a step index 0–{len(c['steps']) - 1}")
+            if c["facts"] and any(re.search(r"\d", s[0]) for s in c["steps"] if isinstance(s, list) and s):
+                warnings.append(f"{where}: numbers in the step labels and in the facts compete with the big number "
+                                f"\"{c['big']}\". Keep one key number per card: drop the numbers from one of them.")
+        if t_ == "terminal":
+            width = sum(len(ch) * 14 + 44 for ch in c["chips"]) + 16 * (len(c["chips"]) - 1)
+            if width > W - 2 * M - 40:   # chips start 40px inside the panel and must end before its right edge
+                errors.append(f"{where}: chips are too wide for one row (~{width}px > {W - 2 * M - 40}px). "
+                              "Shorten them or use fewer.")
+    return errors, warnings
+
+
 TEMPLATES = {"cover_footprints": tpl_cover, "cover_device": tpl_cover_device, "compare": tpl_compare, "stat": tpl_stat,
              "terminal": tpl_terminal, "flow": tpl_flow, "closing": tpl_closing,
              "cover_loop": tpl_cover_loop, "plus_list": tpl_plus_list,
@@ -450,10 +532,11 @@ async def render_and_measure():
         return None
     overflow = []
     async with async_playwright() as p:
-        br = await p.chromium.launch()
+        exe = os.environ.get("CHROME_PATH")   # optional: use an installed Chrome when Playwright's download is blocked
+        br = await p.chromium.launch(executable_path=exe) if exe else await p.chromium.launch()
         pg = await br.new_page(viewport={"width": W, "height": H})
         for svg in sorted((ROOT / "render").glob("*.svg")):
-            await pg.set_content(f"<html><body style='margin:0'>{svg.read_text()}</body></html>")
+            await pg.set_content(f"<html><body style='margin:0'>{svg.read_text(encoding='utf-8')}</body></html>")
             await pg.evaluate("document.fonts.ready")
             await pg.wait_for_timeout(200)
             res = await pg.evaluate("""() => [...document.querySelectorAll('text[data-maxw]')].map(e => {
@@ -483,21 +566,29 @@ async def render_and_measure():
                     return tag
                 tag = re.sub(r' x="[^"]*"', f' x="{x0}"', tag, count=1)
                 return re.sub(r'text-anchor="(middle|end)"', 'text-anchor="start"', tag)
-            fig.write_text(re.sub(r"<text\b[^>]*>", fix, fig.read_text()))
+            fig.write_text(re.sub(r"<text\b[^>]*>", fix, fig.read_text(encoding="utf-8")), encoding="utf-8")
             await pg.screenshot(path=str(out / f"{svg.stem}.png"), clip={"x": 0, "y": 0, "width": W, "height": H})
         await br.close()
     return overflow
 
 
 def main():
+    errors, warnings = validate(C)
+    for w in warnings:
+        print(f"WARNING  {w}")
+    if errors:
+        print("INPUT CHECK FAILED: fix content.json, then build again. Nothing was drawn.")
+        for e in errors:
+            print(f"  ERROR  {e}")
+        sys.exit(2)
     for d in ("figma", "render"):
         (ROOT / d).mkdir(exist_ok=True)
     css = font_css()
     for i, card in enumerate(C["cards"], 1):
         inner = "\n".join(TEMPLATES[card["type"]](card, i))
         head = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-        (ROOT / "figma" / f"card{i:02d}.svg").write_text(head + inner + "</svg>")
-        (ROOT / "render" / f"card{i:02d}.svg").write_text(head + css + inner + "</svg>")
+        (ROOT / "figma" / f"card{i:02d}.svg").write_text(head + inner + "</svg>", encoding="utf-8")
+        (ROOT / "render" / f"card{i:02d}.svg").write_text(head + css + inner + "</svg>", encoding="utf-8")
     try:
         overflow = asyncio.run(render_and_measure())
     except Exception as e:  # e.g. Chromium not installed
@@ -525,7 +616,7 @@ def main():
         lines += ["", "[Text overlap]"] + ([f"  FAIL  {o}" for o in OVERLAPS] or ["  PASS  no text overlaps other text"])
     fails = sum(l.strip().startswith("FAIL") for l in lines)
     lines += ["", f"RESULT: {'PASS' if fails == 0 else str(fails) + ' FAIL'}"]
-    (ROOT / "qa_report.txt").write_text("\n".join(lines))
+    (ROOT / "qa_report.txt").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
     import shutil
     shutil.rmtree(ROOT / "render", ignore_errors=True)   # temporary files with embedded fonts
