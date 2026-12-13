@@ -13,6 +13,7 @@ I applied improvements to [project-motion-generator](../../../workflows/Maria/pr
 | 5 | Results had to be copied by hand out of git-ignored `out/` | Sophie | New `npm run make -- <slug> --copy-to <folder>` copies the delivery folder anywhere. The delivery folder now also includes `GUIDE.md` and `REPORT.md`. |
 | 6 | Guidance for GPT/Codex, not only Claude Code | Alice | Added `AGENTS.md` (read automatically by Codex) with the same rules as `CLAUDE.md`, and a README note: in a web chat, stop after concept and stills and render locally. |
 | 7 | Folder naming and what to cut when the video runs long | Sophie | PLAYBOOK §0 now has a slug rule (`-ko`, `-v2`, `-<name>`) and a cut order for videos over ~30 s. |
+| 9 | Rendering on Windows | Alice | Scripts started each other through `npx`, which recent Node versions on Windows refuse to launch without a shell; browser pages were opened as `file://C:\...`, which is not a valid URL; and Windows Python prints in the Korean code page and can stop on characters like ✔. Scripts now run tsx directly with the current Node, pages open through `pathToFileURL`, and Python runs with UTF-8 output. |
 | 8 | Browser preview before rendering | Alice | Already existed but was hard to find: `npm run build` writes `out/<slug>/index.html`, a player you can scrub. The README now says so and notes it needs only Node. |
 
 **Bug found while testing:** `doctor` reported installed packages and fonts as missing whenever the folder path contained a space (e.g. `Application Support`), because the root path was read from a URL with `%20` in it. The same code produced `/C:/...` paths on Windows, which may have added to Alice's setup failures. It now uses `fileURLToPath`, and projects are loaded through a file URL.
@@ -25,13 +26,15 @@ I applied improvements to [project-motion-generator](../../../workflows/Maria/pr
 - `npm run typecheck` passes.
 - `PYTHON=<anaconda python> npm run make -- openloop --copy-to <folder>` → full render (2,965 frames, loop seam OK, safe zone OK) and 6 files copied, including `GUIDE.md` and `REPORT.md`. A relative `--copy-to` path resolves from where the command is run.
 
-Not tested: the music stage with `PYTHON` (no season track on the test machine; the code path is type-checked) and `check-setup.ps1` (no PowerShell on the test machine).
+- After the Windows changes: full render again (loop seam OK, 6 files copied), the ending sting render, and the music-stage Python scripts (`sting-landing.py`, `align-music.py`) run through `PYTHON`.
+
+Not tested: a real Windows machine (no PowerShell or Windows here), and mixing with the actual season track (it can't be in git).
 
 ## Future improvements (not done this week)
 
 | # | Improvement | From | Why deferred | Next step |
 |---|---|---|---|---|
-| A | Verify the Windows path end to end | Alice | No Windows machine to test `check-setup.ps1` and a full render | Re-run OpenLoop on Windows in Codex, fix where it stops |
+| A | Verify the Windows path end to end | Alice | Windows fixes are in place but no Windows machine was available to run them | Re-run OpenLoop on Windows (Claude Code or Codex) and fix where it stops |
 | B | Plan and review storyboards with nothing installed | Alice | The preview player needs Node and esbuild to build | Publish a built `index.html` per project so reviewers can open it directly |
 | C | One-command installer | Alice | Installing Node, ffmpeg and Python needs admin rights and differs by OS | Keep the pre-check; consider `brew bundle` / `winget import` files |
-| D | Test the music stage with a custom `PYTHON` | Sophie | Needs the season track, which can't be in git | Run once with the track downloaded |
+| D | Test the final music mix | Sophie | Needs the season track, which can't be in git | Run once with the track downloaded |

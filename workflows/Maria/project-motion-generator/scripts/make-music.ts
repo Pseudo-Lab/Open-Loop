@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
-import { ROOT, slugArg, loadProject, outDir, run, PYTHON } from "./lib";
+import { ROOT, slugArg, loadProject, outDir, run, PYTHON, tsx } from "./lib";
 
 const slug = slugArg();
 const p = await loadProject(slug);
@@ -22,12 +22,12 @@ if (custom) {
   stingKey = `file ${custom.file} (original pitch, landing ${preroll}s into file)`;
 } else {
   sting = `${ROOT}.build/sting_${m.sting_semitones}_${m.bpm}.wav`;
-  if (!existsSync(sting)) run("npx", ["tsx", `${ROOT}scripts/render-sting.ts`, String(m.sting_semitones), String(m.bpm), sting]);
+  if (!existsSync(sting)) run(...tsx("render-sting.ts", String(m.sting_semitones), String(m.bpm), sting));
   stingKey = `${m.sting_semitones} semitones`;
 }
 const final = `${outDir(slug)}/final.mp4`;
-run("npx", ["tsx", `${ROOT}scripts/mix-track.ts`, `${outDir(slug)}/video.mp4`, `${ROOT}${m.file}`, String(align.offset), sting, String(m.bpm), String(hit), final,
-  ...(preroll !== undefined ? [String(preroll)] : [])]);
+run(...tsx("mix-track.ts", `${outDir(slug)}/video.mp4`, `${ROOT}${m.file}`, String(align.offset), sting, String(m.bpm), String(hit), final,
+  ...(preroll !== undefined ? [String(preroll)] : [])));
 
 // 검수: 음량, 트루피크, 착지 오차, 루프 지점 무음
 // ebur128 결과는 stderr로 나옴

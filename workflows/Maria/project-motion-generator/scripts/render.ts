@@ -5,13 +5,14 @@
  */
 import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 import { CHROME, slugArg, outDir } from "./lib";
 
 const slug = slugArg();
 const [mode = "stills", a, b] = process.argv.slice(3);
 const browser = await chromium.launch(CHROME ? { executablePath: CHROME } : {});
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
-await page.goto(`file://${outDir(slug)}/render.html`);
+await page.goto(pathToFileURL(`${outDir(slug)}/render.html`).href); // Windows 경로(C:\...)도 올바른 file:// 주소로
 await page.evaluate(() => window.filmReady);
 const shot = async (t: number) => {
   const url = await page.evaluate((tt) => { window.seek(tt); return (document.getElementById("stage") as HTMLCanvasElement).toDataURL("image/png"); }, t);
