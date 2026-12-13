@@ -1,12 +1,15 @@
 # Project Brief Template
 
-Fill this in before writing any copy. Save it as `project-brief.md` in the project folder.
+Fill this in before writing any copy. Save it as `project-brief.md` in the project folder (any folder works).
 Every fact needs a source. Write the source after the value: `# README`, `# page`, or `# confirmed by <name>`.
+Keep every field below, in this order, even if the value is "none". `check.py` reads `project.repo`,
+`key_numbers`, `team_confirmed_by_human` and `conflicts_or_gaps`.
 
 ```yaml
 sources:
   readme: https://github.com/<org>/<repo>           # required
-  project_page_pdf: <file name or "none">           # optional: the project page saved as PDF ("Print → Save as PDF")
+  project_page: <URL, file name or "none">          # optional
+  project_page_format: none                         # pdf | text | browser capture | none: how the page was provided
 
 project:
   name:
@@ -14,11 +17,12 @@ project:
   one_liner:           # plain English
   org_tag:             # e.g. "Pseudo Lab · Season 13"
 
-audience: general readers curious about the topic   # confirm with a person before writing
+audience:              # who the post is for; a person confirms this before any copy is written
 
-hook_options:          # 2–3 options; a person picks one
+hook_options:          # 2–3 options for the cover
   - 
   - 
+hook:                  # the option a person picked
 
 problem:
   - 
@@ -26,12 +30,13 @@ problem:
 approach:
   - 
 
-key_numbers:           # max 4. Every big number on a card must be listed here.
+key_numbers:           # max 4. Every big number and fact number on a card must match one value here exactly.
   - {value: "", meaning: ""}
 
 differentiator:
-memorable_line_options:   # 2–3 options; a person picks one
+memorable_line_options:   # 2–3 options for the closing card
   - 
+memorable_line:        # the option a person picked
 cta:
 
 team:                  # never guess. The README and the page can both be wrong or outdated.
@@ -40,6 +45,8 @@ team:                  # never guess. The README and the page can both be wrong 
 team_confirmed_by_human: false   # set to true only after a person checks the names
 
 official_tags: []      # from the project page if available; used for hashtags
+
+visual_identity:       # the project's own colors/logo, or "none → Pseudo Lab green"
 
 decisions:             # human decisions, saved so the next run doesn't ask again
   card_format: 4:5 (1080×1350)
@@ -53,4 +60,5 @@ cut_list:              # left out of the cards on purpose, and why
   - 
 ```
 
-Example: `examples/openloop/project-brief.md` (a complete run, including source conflicts and their resolutions).
+Examples: `examples/openloop/project-brief.md` and `examples/science-agent-leaderboard/project-brief.md`
+(complete runs, including source conflicts and their resolutions).

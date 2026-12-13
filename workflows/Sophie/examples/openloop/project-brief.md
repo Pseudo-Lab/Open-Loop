@@ -6,7 +6,8 @@ The project page does not render without a browser; a person saved it as PDF.
 ```yaml
 sources:
   readme: https://github.com/Pseudo-Lab/Open-Loop
-  project_page_pdf: OpenLoop project page (saved as PDF)
+  project_page: OpenLoop project page (saved as PDF)
+  project_page_format: pdf
 
 project:
   name: OpenLoop
@@ -14,7 +15,10 @@ project:
   one_liner: "A Pseudo Lab project exploring how content storytelling and AI-assisted workflows can bring open-source projects to global audiences."
   org_tag: "Pseudo Lab · Season 13"
 
-audience_hook: "How does an open-source project in Korea reach readers around the world?"
+audience: general audience   # assumed in this run, not confirmed by a person (see run-log.md, Step 1)
+
+hook_options: []   # not recorded in this run (only the picked hook was saved)
+hook: "How does an open-source project in Korea reach readers around the world?"
 
 problem:   # README "Why OpenLoop?"
   - Pseudo Lab projects produce research, experiments and stories worth sharing
@@ -35,6 +39,7 @@ key_numbers:
   - {value: "15", meaning: "weeks, W01 2026.10.05 → W15 2027.01.09 (README roadmap)"}
 
 differentiator: "The goal is not English content itself, but a reusable human–AI workflow other projects can run."
+memorable_line_options: []   # not recorded in this run
 memorable_line: "Build manually. Standardize what works. Automate with purpose."
 cta: "Join open sessions · Discord Room-AK (offline: Sinnonhyeon) · Mondays 18:50–20:00 KST"  # page
 
@@ -43,15 +48,15 @@ team:  # confirmed by Sophie (project page is outdated: lists a member who has l
   runners: [Maria Kim, Sophie Son]
 team_confirmed_by_human: true
 
+official_tags: [Global Marketing, Content Storytelling, AI Automation, Claude Code, Codex]  # page
+
+visual_identity: none of its own → Pseudo Lab green
+
 decisions:
   card_format: 4:5 (1080×1350)
   caption_words: 90–120
   color: Pseudo Lab green
   loop_order: README (Post → Visual)
-
-official_tags: [Global Marketing, Content Storytelling, AI Automation, Claude Code, Codex]  # page
-
-visual_identity: none of its own → Pseudo Lab green
 
 conflicts_or_gaps:
   - README team table has placeholders; the page still lists a member who left → team confirmed by Sophie (3 people)

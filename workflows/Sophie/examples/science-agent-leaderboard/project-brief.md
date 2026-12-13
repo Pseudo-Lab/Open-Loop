@@ -3,7 +3,8 @@
 ```yaml
 sources:
   readme: https://github.com/Pseudo-Lab/Science-Agent-Leaderboard
-  project_page_pdf: Science Agent Leaderboard project page (saved as PDF, 2026-11-22)
+  project_page: Science Agent Leaderboard project page (saved as PDF, 2026-11-22)
+  project_page_format: pdf
 
 project:
   name: Science Agent Leaderboard
@@ -13,11 +14,11 @@ project:
 
 audience: general readers curious about AI agents   # confirmed by Sophie
 
-hook: "Not which model is smartest, but which agent design works best."   # picked by Sophie
 hook_options:
   - "When an AI agent solves a science problem, is the right answer enough?"
   - "Not which model is smartest, but which agent design works best."     # README: evaluates agent design, not model performance
   - "Same model, different harness. Does the result change?"               # page research question 1
+hook: "Not which model is smartest, but which agent design works best."   # picked by Sophie
 
 problem:   # README + page
   - Benchmarks mostly compare final answers / model performance          # README
@@ -38,6 +39,7 @@ differentiator: "Results that don't improve are still reported, with their cost.
 memorable_line_options:
   - "Same model. Better harness. Measured honestly."
   - "Not just the right answer: the whole run, and what it cost."
+memorable_line: "Results that don’t improve still get reported."   # as used on card 4
 cta: "GitHub: issues, discussions and PRs welcome"   # README
 
 team:   # left out of the post by Sophie (README outdated; page list cut off; English spellings unknown)
@@ -46,6 +48,8 @@ team:   # left out of the post by Sophie (README outdated; page list cut off; En
 team_confirmed_by_human: true
 
 official_tags: [Python]   # page
+
+visual_identity: not recorded in this run (decisions.color: Pseudo Lab green)
 
 decisions:
   card_format: 4:5 (1080×1350)
