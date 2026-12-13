@@ -33,11 +33,12 @@ run(...tsx("mix-track.ts", `${outDir(slug)}/video.mp4`, `${ROOT}${m.file}`, Stri
 // ebur128 결과는 stderr로 나옴
 const ebu = spawnSync("ffmpeg", ["-hide_banner", "-i", final, "-af", "ebur128=peak=true", "-f", "null", "-"], { encoding: "utf8" }).stderr;
 const report = run(PYTHON, ["-c", `
-import subprocess, numpy as np, re, json
-raw=subprocess.run(['ffmpeg','-v','error','-i','${final}','-ac','1','-ar','1000','-f','f32le','-'],capture_output=True).stdout
+import subprocess, sys, numpy as np, re, json
+raw=subprocess.run(['ffmpeg','-v','error','-i',sys.argv[1],'-ac','1','-ar','1000','-f','f32le','-'],capture_output=True).stdout
 a=np.abs(np.frombuffer(raw,dtype=np.float32)); h=int(${hit}*1000)
 w=a[h-100:h+100]
-print(json.dumps({"landing_error_ms": int(np.argmax(w>0.5*w.max()))-100, "end_silence": float(a[-30:].max())<1e-3}))`], { quiet: true });
+print(json.dumps({"landing_error_ms": int(np.argmax(w>0.5*w.max()))-100, "end_silence": float(a[-30:].max())<1e-3}))`, final], { quiet: true });
+// 경로는 코드에 끼워 넣지 않고 인자(sys.argv[1])로 넘긴다: Windows 경로 'C:\Users\...'의 \U를 Python이 이스케이프로 읽어 SyntaxError가 남
 const lufs = /I:\s+(-?[\d.]+) LUFS/.exec(ebu.split("Summary").pop() ?? "")?.[1];
 const tp = /Peak:\s+(-?[\d.]+) dBFS/.exec(ebu.split("Summary").pop() ?? "")?.[1];
 const r = { ...align, ...JSON.parse(report), lufs: Number(lufs), true_peak_db: Number(tp), sting_key: stingKey, bpm: m.bpm };

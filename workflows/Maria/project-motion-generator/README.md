@@ -14,6 +14,8 @@
 
 - Windows에서 `winget`으로 설치한 뒤에는 **PowerShell을 새로 열어야** 명령이 잡힙니다.
 - Windows에서 `python`을 쳤을 때 Microsoft Store가 열리면 실제 Python이 아닙니다. `winget install Python.Python.3.12`로 설치하세요.
+- Windows에서 `npm`이 `npm.ps1 cannot be loaded because running scripts is disabled`로 실패하면, PowerShell 기본 실행 정책 때문입니다. 한 번만 실행하세요: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` (또는 `npm` 대신 `npm.cmd`)
+- Windows에서는 레포를 **짧은 경로**(예: `C:\dev`)에 받으세요. 깊은 폴더에 받으면 경로 길이 제한(260자)에 걸려 일부 파일이 받아지지 않을 수 있습니다.
 - 시즌 곡이 없으면 **음악 없는 영상**만 나옵니다. 렌더 전에 받아 두세요.
 
 **1. 받기 · 설치 · 점검**
@@ -31,6 +33,10 @@ powershell -ExecutionPolicy Bypass -File scripts\check-setup.ps1  # Windows
 빠진 게 있으면 설치한 뒤 패키지를 받습니다. 한 줄이라도 실패하면 거기서 멈추도록 `&&`로 이어 붙였습니다.
 ```bash
 npm install && npx playwright install chromium && npm run doctor
+```
+Windows PowerShell 5.1(기본 `powershell`)은 `&&`를 지원하지 않으니 이렇게 입력하세요.
+```powershell
+npm install; if ($?) { npx playwright install chromium }; if ($?) { npm run doctor }
 ```
 - `npm run doctor`는 **어떤 Python을 쓰는지 경로까지** 보여 줍니다. Python이 여러 개인 컴퓨터(예: Anaconda + Homebrew)에서는 패키지가 없는 쪽이 잡혀 렌더 중간에 멈출 수 있습니다. 그럴 땐 패키지가 깔린 Python을 직접 지정하세요.
   ```bash

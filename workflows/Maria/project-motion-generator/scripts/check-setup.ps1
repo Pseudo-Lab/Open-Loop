@@ -27,10 +27,14 @@ if ((Has "ffmpeg") -and (Has "ffprobe")) { Ok "ffmpeg · ffprobe" } else { Bad "
 
 # 4. Python 3 + 패키지. 어떤 Python이 잡히는지 경로를 함께 보여준다.
 $py = if ($env:PYTHON) { $env:PYTHON } else { "python" }
-if (Has $py) {
+# Store 바로가기(WindowsApps\python.exe)는 Python을 실행하지 않고 종료 코드 9009만 내므로, 실행 결과가 아니라 명령 위치로 판별한다.
+$pyCmd = Get-Command $py -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($pyCmd) {
   $pyPath = (& $py -c "import sys; print(sys.executable)") 2>$null
-  if ($pyPath -match "WindowsApps") {
-    Bad "Python이 Microsoft Store 바로가기임 [$pyPath]" "winget install Python.Python.3.12 로 실제 Python 설치"
+  if ($pyCmd.Source -match "WindowsApps") {
+    Bad "Python이 Microsoft Store 바로가기임 [$($pyCmd.Source)]" "winget install Python.Python.3.12 로 실제 Python 설치 (설치 후 PowerShell을 다시 열기)"
+  } elseif (-not $pyPath) {
+    Bad "Python 실행 실패 [$($pyCmd.Source)]" "winget install Python.Python.3.12 (이미 있다면 `$env:PYTHON = '<python.exe 경로>')"
   } else {
     & $py -c "import librosa, numpy, PIL" 2>$null | Out-Null
     if ($LASTEXITCODE -eq 0) { Ok "Python + librosa/numpy/pillow  [$pyPath]" }
