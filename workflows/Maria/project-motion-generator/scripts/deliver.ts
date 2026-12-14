@@ -5,10 +5,14 @@
  *     thumbnail.png      커스텀 썸네일 = 엔드카드 스틸
  *     linkedin-post.txt  링크드인 포스트 초안 (projects/<slug>/linkedin-post.txt)
  *     review.png         검토용 스틸 시트
- * 사용: tsx scripts/deliver.ts <slug>  (npm run make 마지막 단계에서 자동 실행)
+ *     GUIDE.md           영상 해설서 (장면·말장난·용어 설명)
+ *     REPORT.md          검수 리포트 (길이·음악 착지·타임라인)
+ * 사용: tsx scripts/deliver.ts <slug> [--copy-to <폴더>]  (npm run make 마지막 단계에서 자동 실행)
+ *   --copy-to: 전달 폴더의 파일을 원하는 폴더(예: 피드백 Result/)에도 복사. out/은 git에서 제외되므로 공유할 때 사용
  */
 import { existsSync } from "node:fs";
-import { copyFile, mkdir, rm } from "node:fs/promises";
+import { copyFile, mkdir, readdir, rm } from "node:fs/promises";
+import { resolve } from "node:path";
 import { ROOT, slugArg, outDir, loadProject } from "./lib";
 
 const slug = slugArg();
@@ -26,6 +30,8 @@ const items: Array<[string, string[]]> = [
   ["thumbnail.png", either(`${out}/stills`, "end-card.png")],
   ["linkedin-post.txt", either(`${ROOT}projects/${slug}`, "linkedin-post.txt")],
   ["review.png", either(out, "review.png")],
+  ["GUIDE.md", either(out, "GUIDE.md")],
+  ["REPORT.md", either(out, "REPORT.md")],
 ];
 // 음악이 없는 렌더(시즌 곡 없음)일 때만 무음 영상으로 대체. 이름만 바뀐 final이 있으면 그걸 씀
 if (!items[0][1].some((s) => existsSync(s))) items[0] = ["final-silent.mp4", either(out, "video.mp4")];
@@ -36,3 +42,15 @@ for (const [name, sources] of items) {
   console.log(`✔ ${prefix}_${name} ← ${src.replace(ROOT, "")}`);
 }
 console.log(`전달 폴더: out/${slug}/deliver/`);
+
+// --copy-to <폴더>: 전달 폴더 내용을 그대로 복사 (상대 경로는 명령을 실행한 위치 기준)
+const i = process.argv.indexOf("--copy-to");
+if (i > 0) {
+  const target = process.argv[i + 1];
+  if (!target || target.startsWith("--")) throw new Error("--copy-to 뒤에 복사할 폴더를 적어 주세요 (예: --copy-to ../docs/Result)");
+  const to = resolve(process.env.INIT_CWD ?? process.cwd(), target);
+  await mkdir(to, { recursive: true });
+  const files = await readdir(dir);
+  for (const f of files) await copyFile(`${dir}/${f}`, `${to}/${f}`);
+  console.log(`✔ ${files.length}개 파일 복사 → ${to}`);
+}

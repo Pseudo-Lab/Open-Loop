@@ -1,7 +1,7 @@
 // 사용: tsx scripts/make-video.ts <slug> [workers=4]  → out/<slug>/video.mp4 (무음), 루프 이음새 검사
 import { spawn } from "node:child_process";
 import { readFile, rm } from "node:fs/promises";
-import { ROOT, slugArg, loadProject, outDir, run } from "./lib";
+import { slugArg, loadProject, outDir, run, tsx } from "./lib";
 
 const slug = slugArg();
 const workers = Number(process.argv[3] ?? 4);
@@ -12,7 +12,7 @@ const per = Math.ceil(total / workers);
 const t0 = Date.now();
 await Promise.all(Array.from({ length: workers }, (_, w) => new Promise<void>((ok, fail) => {
   const a = w * per, b = Math.min(total, a + per);
-  const c = spawn("npx", ["tsx", `${ROOT}scripts/render.ts`, slug, "frames", String(a), String(b)], { stdio: "inherit" });
+  const c = spawn(...tsx("render.ts", slug, "frames", String(a), String(b)), { stdio: "inherit" });
   c.on("close", (code) => (code === 0 ? ok() : fail(new Error(`worker ${w} failed`))));
 })));
 console.log(`rendered ${total} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s`);

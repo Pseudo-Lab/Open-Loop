@@ -4,44 +4,68 @@
 
 ## 처음 쓰는 사람: 3단계
 
-**1. 받기**
+### 미리 설치할 것
+| 도구 | 용도 | macOS | Windows (PowerShell) |
+|---|---|---|---|
+| Node.js 20 이상 | 영상 렌더·스크립트 | `brew install node` 또는 [nodejs.org](https://nodejs.org) | `winget install OpenJS.NodeJS.LTS` |
+| ffmpeg | 영상·음악 합치기 | `brew install ffmpeg` | `winget install Gyan.FFmpeg` |
+| Python 3 + librosa·numpy·pillow | 음악 분석·장면 모음 이미지 | `python3 -m pip install librosa numpy pillow` | `python -m pip install librosa numpy pillow` |
+| 시즌 곡 `music/season-track.mp3` | 배경음악 (레포에 없음) | `music/README.md`의 Pixabay 링크에서 받기 | 같음 |
 
-이 레포는 **private**이라 접근 권한이 있는 GitHub 계정으로 로그인해야 받아집니다 ([gh CLI](https://cli.github.com) 기준).
+- Windows에서 `winget`으로 설치한 뒤에는 **PowerShell을 새로 열어야** 명령이 잡힙니다.
+- Windows에서 `python`을 쳤을 때 Microsoft Store가 열리면 실제 Python이 아닙니다. `winget install Python.Python.3.12`로 설치하세요.
+- Windows에서 `npm`이 `npm.ps1 cannot be loaded because running scripts is disabled`로 실패하면, PowerShell 기본 실행 정책 때문입니다. 한 번만 실행하세요: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` (또는 `npm` 대신 `npm.cmd`)
+- Windows에서는 레포를 **짧은 경로**(예: `C:\dev`)에 받으세요. 깊은 폴더에 받으면 경로 길이 제한(260자)에 걸려 일부 파일이 받아지지 않을 수 있습니다.
+- 시즌 곡이 없으면 **음악 없는 영상**만 나옵니다. 렌더 전에 받아 두세요.
+
+**1. 받기 · 설치 · 점검**
+
+이 워크플로는 [Open-Loop](https://github.com/Pseudo-Lab/Open-Loop) 레포의 `workflows/Maria/project-motion-generator` 폴더에 있습니다.
 ```bash
-gh auth login                                          # 이미 로그인돼 있으면 생략
-gh auth status                                         # 계정을 여러 개 쓴다면 권한 있는 쪽이 active인지 확인
-                                                       #   아니면: gh auth switch --user <계정>
-gh repo clone Globalkmaria/project-motion-generator
+git clone https://github.com/Pseudo-Lab/Open-Loop.git
+cd Open-Loop/workflows/Maria/project-motion-generator
 ```
-> `Repository not found`가 뜨면 레포가 없는 게 아니라 **그 계정에 권한이 없다**는 뜻입니다 (다른 계정이 active인 경우 포함). 권한 요청은 레포 소유자에게.
-
-이어서 설치합니다. 한 줄이라도 실패하면 거기서 멈추도록 `&&`로 이어 붙였습니다 — 그냥 줄바꿈으로 두면 `cd`가 실패해도 나머지가 **엉뚱한 폴더에서** 실행됩니다.
+먼저 **사전 점검**을 돌립니다. Node가 없어도 실행되고, 빠진 것과 설치 명령을 알려 줍니다. 모두 통과하면 이어서 `npm run doctor`까지 실행합니다.
 ```bash
-cd project-motion-generator && \
-npm install && \
-npx playwright install chromium && \
-python3 -m pip install librosa numpy pillow && \
-npm run doctor                         # 빠진 게 있으면 설치 방법을 알려줌
+sh scripts/check-setup.sh                                          # macOS · Linux
+powershell -ExecutionPolicy Bypass -File scripts\check-setup.ps1  # Windows
 ```
-- **ffmpeg**도 필요합니다 (위 명령에 없음) — macOS: `brew install ffmpeg` · Windows: `winget install ffmpeg`
-- `pip` 말고 `python3 -m pip`인 이유: 스크립트가 `python3`를 호출하는데, 파이썬이 여러 개 깔린 환경에선 `pip`가 다른 파이썬에 설치해서 `npm run doctor`가 계속 실패합니다.
-- `Missing script: "doctor"`가 뜨면 레포 폴더 밖에서 실행한 것입니다. `pwd`로 확인하세요.
-
-시즌 곡은 레포에 없습니다. `music/README.md`의 Pixabay 링크에서 각자 받아 `music/season-track.mp3`로 저장하세요 (없으면 음악 없이 영상까지만 만들어짐).
-
-**2. Claude에게 맡기기 (추천 — 기본 사용법)**
-
-**반드시 이 폴더를 작업 폴더로 열어야 합니다.** `CLAUDE.md`와 `.claude/skills/project-motion`은 작업 폴더 기준으로 불러와지므로, 다른 데서 열면 **아무 경고 없이** 로드되지 않습니다.
+빠진 게 있으면 설치한 뒤 패키지를 받습니다. 한 줄이라도 실패하면 거기서 멈추도록 `&&`로 이어 붙였습니다.
 ```bash
-cd project-motion-generator && claude      # IDE·데스크톱 앱이면 이 폴더를 열기
+npm install && npx playwright install chromium && npm run doctor
 ```
-제대로 걸렸는지 한 줄로 확인:
+Windows PowerShell 5.1(기본 `powershell`)은 `&&`를 지원하지 않으니 이렇게 입력하세요.
+```powershell
+npm install; if ($?) { npx playwright install chromium }; if ($?) { npm run doctor }
+```
+- `npm run doctor`는 **어떤 Python을 쓰는지 경로까지** 보여 줍니다. Python이 여러 개인 컴퓨터(예: Anaconda + Homebrew)에서는 패키지가 없는 쪽이 잡혀 렌더 중간에 멈출 수 있습니다. 그럴 땐 패키지가 깔린 Python을 직접 지정하세요.
+  ```bash
+  export PYTHON=/opt/miniconda3/bin/python3       # macOS · Linux (터미널 설정 파일에 넣으면 고정)
+  $env:PYTHON = "C:\Python312\python.exe"         # Windows PowerShell
+  ```
+  모든 스크립트(`npm run make`, `npm run doctor`)가 이 Python을 씁니다.
+- `Missing script: "doctor"`가 뜨면 이 폴더 밖에서 실행한 것입니다. `pwd`로 확인하세요.
+
+**2. Codex 또는 Claude Code로 영상 만들기**
+
+**Codex**에서 작업 폴더를 선택할 때는 복제한 `Open-Loop` 안의 **`workflows/Maria/project-motion-generator`** 폴더를 열고 새 대화를 시작하세요. 터미널에서는 1단계에서 이동한 폴더에서 `codex`를 실행하면 됩니다. Codex는 이 폴더의 [AGENTS.md](./AGENTS.md)를 자동으로 읽습니다.
+
+새 대화에서 이렇게 물어보세요.
+
+```text
+이 프로젝트에서 전체 렌더 전에 무엇을 승인받아야 해?
+```
+
+**스틸 이미지 4장을 먼저 보여 주고 사용자 승인을 받은 뒤 전체 영상을 렌더한다**는 답이 나오면 지침이 적용된 것입니다.
+
+**Claude Code**도 같은 폴더에서 `claude`를 실행하세요. Claude Code는 `CLAUDE.md`와 `.claude/skills/project-motion`을 읽습니다. 아래 질문으로 스킬을 확인하세요.
+
 ```
 지금 쓸 수 있는 스킬 중에 project-motion 있어? 이름 그대로 알려줘.
 ```
 이름이 **정확히 `project-motion`**이어야 합니다. `pseudolab-project-motion` 같은 다른 이름이 나오면 폴더 밖에서 열었거나, 계정에 남아 있는 **예전 버전 스킬**이 대신 걸린 것입니다 — 그 경우 옛 레포 이름(`pseudolab-motion`)을 들고 엉뚱한 설치 안내를 하니, 폴더를 다시 확인하고 예전 스킬은 지우세요.
 
-그 다음 아래 틀로 요청합니다. **네 가지를 처음에 같이 주면** 되묻지 않고 바로 기획에 들어갑니다.
+두 도구 모두 아래 틀로 요청합니다. **다섯 가지를 처음에 같이 주면** 되묻지 않고 바로 기획에 들어갑니다. 웹 채팅만 쓴다면 기획과 스틸 검토를 진행하고, 전체 렌더(`npm run make`)는 1단계의 점검을 마친 로컬 환경에서 실행하세요.
 ```
 <프로젝트 README 링크 또는 계획서 붙여넣기>
 
@@ -49,6 +73,7 @@ cd project-motion-generator && claude      # IDE·데스크톱 앱이면 이 폴
 - 언어: 영문 먼저 (국문은 나중에 별도 버전)
 - 꼭 들어갈 것: <기수·기간 / 로드맵 / 참여 방법 중 필수인 것>
 - 포스트용 링크: <GitHub·프로젝트 페이지>   # 영상 안에는 URL을 넣지 않음
+- 팀 구성: <Builder · Runner 이름>              # 포스트 본문 멘션용
 콘셉트·말장난·비트맵이랑 스틸부터 보여줘.
 ```
 진행 순서는 **기획 → 스틸 4장 확인 → 렌더 → 피드백 → 음악 → 해설서**이고, **스틸 단계에서 한 번 멈춰 승인을 받습니다.** 피드백은 그대로 말하면 됩니다: "전체 1.2배 느리게", "이 장면 읽기 전에 넘어가", "여기가 너무 정적이야", "글씨가 작아".
@@ -62,13 +87,18 @@ cd project-motion-generator && claude      # IDE·데스크톱 앱이면 이 폴
 ```bash
 npm run new -- my-project      # projects/_template 복사
 # projects/my-project/film.ts(장면) · timeline.ts(속도) · project.ts(문구·해설·음악 시점) 수정
-npm run build -- my-project && npm run stills -- my-project stills && python3 scripts/sheets.py out/my-project
+npm run build -- my-project && npm run stills -- my-project stills && python3 scripts/sheets.py out/my-project   # PYTHON을 지정했다면 그 Python으로
 npm run make -- my-project     # 빌드 → 스틸 → 영상 → 음악 → REPORT.md · GUIDE.md
 ```
-`out/my-project/index.html`을 브라우저로 열면 타임라인을 드래그하며 볼 수 있습니다.
+**브라우저 미리보기:** `npm run build -- <slug>`만 해도 `out/<slug>/index.html`이 만들어집니다. 브라우저로 열면 렌더 전에 모션·전환·속도를 재생하고 타임라인을 드래그하며 볼 수 있습니다. ffmpeg·Python 없이 Node만 있으면 됩니다.
 
 ## 결과물
-**확인·업로드할 파일은 `out/<slug>/deliver/` 한 폴더에**: `<프로젝트명>_final.mp4` · `_thumbnail.png`(엔드카드) · `_linkedin-post.txt` · `_review.png` (예: `Science-Agent-Leaderboard_final.mp4`)
+**확인·업로드할 파일은 `out/<slug>/deliver/` 한 폴더에**: `<프로젝트명>_final.mp4` · `_thumbnail.png`(엔드카드) · `_linkedin-post.txt` · `_review.png` · `_GUIDE.md` · `_REPORT.md` (예: `Science-Agent-Leaderboard_final.mp4`)
+
+`out/`은 git에서 제외됩니다. 결과를 다른 폴더(예: 피드백 `Result/`)에 공유하려면 `--copy-to`를 붙이세요. 전달 폴더의 파일이 그대로 복사됩니다.
+```bash
+npm run make -- <slug> --copy-to ../../../docs/some-folder/Result
+```
 
 `out/<slug>/` 전체: `final.mp4`(음악 포함) · `video.mp4`(무음) · `stills/` · `review.png` · `phone.png`(휴대폰 크기) · `GUIDE.md`(장면·말장난·키워드 해설) · `REPORT.md`(타임라인·음향 검수)
 
