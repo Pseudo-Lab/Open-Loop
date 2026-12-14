@@ -19,6 +19,9 @@ Format: 1080×1350 (4:5), English.
   - body text ≥ 4.5:1
   - accent large text (≥24px bold) ≥ 3:1
 - **One message per card:** one dominant number or visual, shown in the accent color.
+- **One key number per card:** other numbers on the same card must not compete with it.
+  On the approach card (`flow`), use either numbered step labels (e.g. `W2–3`) or numbered facts, not both,
+  and drop a fact that only restates the big number. `build.py` warns when both are used.
 - **No repeated illustrations** across cards.
 - **Every visual carries information.** No empty decorative boxes.
 - **Minimum font size:** 24px.
@@ -30,7 +33,7 @@ Format: 1080×1350 (4:5), English.
 - US spelling, curly apostrophes (’), en dash for ranges (Oct–Jan).
 - Mark accent words with `*word*`. They render bold in the accent color (brand style: weight contrast, not italic).
 - If there are no outcome numbers yet, use design/process numbers.
-- Facts from project-brief.md only. Every big number must be a `key_numbers` entry in the brief (check.py verifies this).
+- Facts from project-brief.md only. Every big number and fact number must match a `key_numbers` value in the brief exactly, e.g. `"~$400"` (check.py verifies this).
 - If a card paraphrases the source, a person checks the paraphrase.
 
 ## Brand tokens (`pipeline/tokens.json`)
@@ -58,18 +61,27 @@ Format: 1080×1350 (4:5), English.
 
 ## Templates (`"type"` in content.json)
 
-| type | Use | Main fields |
-|---|---|---|
-| `cover_loop` | cover with a loop of steps (any process/cycle) | tag, headline, center, steps |
-| `cover_footprints` | cover with a "before → after" trail (dashed → solid) | tag, headline, panel_left/right, panel_caption |
-| `cover_device` | cover with a device/tool → users | tag, headline, device, model_chip, caption |
-| `cover_harness` | cover with a core box wrapped in a ring of parts (e.g. model + harness) | tag, headline, core, ring, parts (5) |
-| `plus_list` | problem as "X + what's missing = result" | headline, base, base_note, items, result |
-| `compare` | side-by-side "works here / fails there" | headline, left/right label + caption |
-| `terminal` | pain points in a terminal window + chips | headline, cmd, issues, chips_title, chips |
-| `stat` | big number + A–D × 2-column grid + hypothesis | big, headline, body, rows, cols, result, hypothesis |
-| `flow` | big number + step timeline + 3 facts | big, big_label, headline, steps, highlight, facts |
-| `closing` | 4 or 6 chips (adaptive) + quote + CTA | headline, body, chips, quote, cta |
+Limits are checked by `build.py` before anything is drawn. Input outside a limit stops the build with a message
+saying which card and field to fix, because it would break the layout (text running off the panel, or items silently dropped).
+
+| type | Use | Main fields | Limits |
+|---|---|---|---|
+| `cover_loop` | cover with a loop of steps (any process/cycle) | tag, headline, center, steps | headline 1–4 lines · steps 3–7 · tag ≤ 40 chars |
+| `cover_footprints` | cover with a "before → after" trail (dashed → solid) | tag, headline, panel_left/right, panel_caption | headline 1–4 lines · tag ≤ 40 chars |
+| `cover_device` | cover with a device/tool → users | tag, headline, device, model_chip, caption | headline 1–4 lines · tag ≤ 40 chars |
+| `cover_harness` | cover with a core box wrapped in a ring of parts (e.g. model + harness) | tag, headline, core, ring, parts | headline 1–4 lines · parts exactly 5 · tag ≤ 40 chars |
+| `plus_list` | problem as "X + what's missing = result" | headline, base, base_note, items, result | headline 1–3 lines · items 1–4 pairs |
+| `terminal` | pain points in a terminal window + chips | headline, cmd, issues, chips_title, chips | headline 1–3 lines · issues 1–3 pairs · chips fit one row (~6 short words) |
+| `flow` | big number + step timeline + facts | big, big_label, headline, steps, highlight, facts | headline 1–2 lines · steps 2–5 pairs · facts 0–3 pairs · big ≤ 4 chars · highlight = a step index |
+| `closing` | 4 or 6 chips (adaptive) + quote + CTA | headline, body, chips, quote, cta | chips exactly 4 or 6 pairs · headline 1–3 lines (max 2 with 6 chips) · quote 1–2 lines |
+| `compare` ⚠ | side-by-side "works here / fails there" | headline, left/right label + caption | **project-specific:** draws Sim2Real's robot. headline 1–3 lines |
+| `stat` ⚠ | big number + A–D × 2-column grid + hypothesis | big, headline, body, rows, cols, result, hypothesis | **project-specific:** Sim2Real's A–D × SIM/REAL grid. rows exactly 4 · cols exactly 2 · headline and body 1–2 lines |
+
+⚠ **Project-specific:** `compare` and `stat` were built for Sim2Real. Their drawings and grid are not taken from
+content.json yet, so they only fit a project with the same story. `build.py` warns when they are used.
+Making them reusable is listed in `docs/future-imp/Sophie/`.
+
+A "pair" is a two-item list, e.g. `["Builder", "shape the project"]`.
 
 ## content.json skeleton
 
@@ -91,11 +103,13 @@ Field-by-field examples: the `content.json` of each project in `examples/`.
 
 ## Adding a template
 
-When no template fits the story, add a function to `build.py` and register it in `TEMPLATES`.
+When no template fits the story, add a function to `build.py`, register it in `TEMPLATES`,
+and add its required fields and limits to `LIMITS` (and to the table above).
 Then run `pipeline/regress.py` to make sure older examples didn't change.
 
 ## QA
 
+- **Automatic, before every build:** input check against the template limits above (errors stop the build; warnings don't).
 - **Automatic, every build (`qa_report.txt`):**
   - contrast ratios vs. WCAG thresholds
   - minimum font size

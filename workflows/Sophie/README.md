@@ -8,19 +8,57 @@ Brand assets, fonts and colors from the official Pseudo Lab Figma file are inclu
 
 **Principle:** a person makes the judgment calls; code handles layout, brand and checks.
 
-## Quick start (with Claude)
+## Quick start (with an AI assistant)
 
-1. Download this folder (`workflows/Sophie/`) and zip it.
-2. In Claude, attach the zip. Optionally attach the project page saved as PDF.
+Works with any assistant that can run Python: Claude, Claude Code, Codex or ChatGPT.
+
+1. Give the assistant this folder (`workflows/Sophie/`):
+   - **Chat (Claude, ChatGPT):** zip the folder and attach it.
+   - **Coding agent (Claude Code, Codex):** open the folder. The agent reads [`AGENTS.md`](AGENTS.md) by itself.
+2. Optionally add the project page: a PDF, the page text or a browser capture.
 3. Paste the prompt from `prompts/master-prompt.md` with the repo URL filled in.
-4. Answer Claude at each human checkpoint (4 in total).
+4. Answer the assistant at each human checkpoint (4 in total).
 
-To run it yourself:
+**ChatGPT on the web:** its sandbox usually can't install the browser that makes PNGs and the PDF.
+You'll get the Figma SVGs only. See the note in `prompts/master-prompt.md`.
+
+To run it yourself (any folder with a `content.json` works, not only `examples/`):
 ```bash
-pip install -r pipeline/requirements.txt && python -m playwright install chromium
-python3 pipeline/build.py examples/openloop     # cards + QA
+python3 pipeline/build.py examples/openloop     # input check + cards + QA
 python3 pipeline/check.py examples/openloop     # cross-document QA
 ```
+On Windows, use `python` (or `py`) instead of `python3`, and `\` in paths.
+
+## Setup
+
+You need **Python 3.10+**. The browser part (Playwright + Chromium) is only for PNG, PDF and the overflow/overlap checks.
+
+**macOS**
+```bash
+python3 --version                      # if missing: install from python.org, or: brew install python
+python3 -m pip install -r pipeline/requirements.txt
+python3 -m playwright install chromium
+```
+
+**Windows (PowerShell)**
+```powershell
+py --version                           # if missing: install from python.org and tick "Add python.exe to PATH"
+py -m pip install -r pipeline\requirements.txt
+py -m playwright install chromium
+```
+
+**Troubleshooting**
+
+| Problem | Fix |
+|---|---|
+| `python3`/`python` not found (Windows) | Use `py`. If that fails too, reinstall Python from python.org with "Add python.exe to PATH" ticked, then open a new terminal. Typing `python` may open the Microsoft Store: install from python.org instead. |
+| `pip` not found | Use `python3 -m pip` (macOS) or `py -m pip` (Windows). |
+| `error: externally-managed-environment` (macOS/Linux) | Use a virtual environment: `python3 -m venv .venv && source .venv/bin/activate`, then install again. |
+| `playwright install chromium` fails (download blocked, e.g. company network) | If Chrome is installed, point build.py to it: macOS `export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`, Windows `$env:CHROME_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"`. |
+| Chromium is missing system libraries (Linux) | `python3 -m playwright install --with-deps chromium` |
+| `qa_report.txt` says SKIP for text overflow | The browser didn't start. The Figma SVGs are still built. Fix the browser with the rows above to get PNG, PDF and the full QA. |
+| `INPUT CHECK FAILED` | A card breaks a template limit. The message names the card and field. Limits: `templates/visual-content.md`. |
+| No Python at all (e.g. a locked-down laptop) | The pipeline can't run. Writing the brief and copy still works with any assistant. Build the cards later on a computer with Python. A preview rebuilt by hand (e.g. in HTML) has had no automatic QA. |
 
 ## Workflow
 
@@ -36,19 +74,21 @@ python3 pipeline/check.py examples/openloop     # cross-document QA
 
 **Sources:**
 - **GitHub README:** required.
-- **Project page:** optional. It doesn't load without a browser, so save it as PDF. Both sources can be wrong or outdated (e.g. team lists), so team names are always confirmed by a person.
+- **Project page:** optional. It doesn't load without a browser, so give it as a PDF, pasted text or a browser capture, and record which in the brief (`project_page_format`). Both sources can be wrong or outdated (e.g. team lists), so team names are always confirmed by a person.
 
 ## Folder
 
 | Path | What it is |
 |---|---|
-| `prompts/master-prompt.md` | The prompt to paste into Claude |
+| `AGENTS.md` | Instructions for coding agents (Codex, Claude Code, others): setup, rules, limits, fallbacks |
+| `CLAUDE.md` | Points Claude Code to `AGENTS.md` |
+| `prompts/master-prompt.md` | The prompt to paste into your assistant |
 | `templates/project-brief.md` | What to extract from the sources, with decisions and conflicts |
-| `templates/visual-content.md` | Card structure, design and copy rules, template catalog |
+| `templates/visual-content.md` | Card structure, design and copy rules, template catalog with limits |
 | `templates/linkedin-post.md` | Caption structure and pre-posting checklist |
 | `templates/run-log.md` | Per-step output / difficulty / to improve |
-| `pipeline/build.py` | Cards: templates → SVG → PNG → PDF, plus automatic QA (contrast, font size, text overflow, text overlap) |
-| `pipeline/check.py` | Cross-document QA: links, numbers, caption length, team confirmed |
+| `pipeline/build.py` | Cards: input check → templates → SVG → PNG → PDF, plus automatic QA (contrast, font size, text overflow, text overlap) |
+| `pipeline/check.py` | Cross-document QA: links, numbers (exact match with the brief), caption length, team confirmed, similar headlines |
 | `pipeline/regress.py` | After changing templates: rebuild all examples and flag visual changes |
 | `pipeline/tokens.json` | Brand colors, fonts, QA thresholds |
 | `pipeline/assets/`, `pipeline/fonts/` | Official Pseudo Lab assets; Hepta Slab, IBM Plex Sans KR, Roboto Mono (SIL OFL) |
@@ -61,7 +101,10 @@ Drag `figma/cardNN.svg` into a Figma frame. Text stays editable. The logo, star 
 
 ## Requirements and limits
 
-- **Software:** Python 3.10+ and Pillow. PNG, PDF and the overflow/overlap checks need Playwright + Chromium. Without them, `build.py` still makes the Figma SVGs and says what it skipped.
-- **New visuals:** if no template fits a project's story, a new template must be coded in `build.py`. Claude can do this; then run `regress.py`.
+- **Software:** Python 3.10+ and Pillow. PNG, PDF and the overflow/overlap checks need Playwright + Chromium (or an installed Chrome via `CHROME_PATH`). Without them, `build.py` still makes the Figma SVGs and says what it skipped.
+- **Template limits:** each template takes a fixed range of lines and items (see `templates/visual-content.md`). `build.py` checks them before drawing and says what to fix.
+- **Project-specific templates:** `compare` and `stat` still draw Sim2Real's robot and grid. Use them only for a matching story.
+- **New visuals:** if no template fits a project's story, a new template must be coded in `build.py`. An AI assistant can do this; then run `regress.py`.
 - **Checks have limits:** they compare documents with each other and with the brief. They can't tell whether a fact is true. That's why the human checkpoints exist.
 - **Brand colors:** sampled from the official Figma exports, not read from Figma's color styles.
+- **Planned improvements:** `docs/future-imp/Sophie/` in the repo.
