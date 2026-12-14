@@ -73,11 +73,11 @@
 - Builder: Verified full name(s)
 - Runners: Verified full name(s)
 - CTA: **3–6 words**
-- Project Link: Verified GitHub repository URL
+- Project Link: Verified GitHub repository URL behind the PDF’s **CLICK LINK** label
 
 **Guidelines**
 - Preserve official contributor spellings and roles.
-- Use an action-oriented CTA and a working verified link.
+- Preserve the approved action-oriented CTA copy. The separate **CLICK LINK** label opens the verified repository in the PDF. Put the full URL in the LinkedIn caption.
 
 ---
 

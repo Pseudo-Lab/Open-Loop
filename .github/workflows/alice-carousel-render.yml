@@ -1,0 +1,50 @@
+name: Alice carousel render check
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/alice-carousel-render.yml'
+      - 'workflows/Alice/linkedin-carousel-automated-v2/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: workflows/Alice/linkedin-carousel-automated-v2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends inkscape
+          python -m pip install -r requirements.txt
+          python --version
+          inkscape --version
+
+      - name: Render the OpenLoop example
+        run: python scripts/render-carousel.py projects/openloop/carousel-data.json --output output/ci-openloop
+
+      - name: Validate the carousel
+        run: python scripts/validate-carousel.py output/ci-openloop
+
+      - name: Upload carousel for visual review
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: alice-openloop-carousel
+          path: workflows/Alice/linkedin-carousel-automated-v2/output/ci-openloop/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -12,6 +12,7 @@ from fontTools.pens.transformPen import TransformPen
 import uharfbuzz as hb
 from jsonschema import validate
 from pypdf import PdfWriter, PdfReader
+from pypdf.annotations import Link
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = "http://www.w3.org/2000/svg"
@@ -77,7 +78,6 @@ class Slide:
         live=self.g; outlined=self.og
         if link:
             live=E.SubElement(live,tag("a")); live.set("{"+XL+"}href",link)
-            outlined=E.SubElement(outlined,tag("a")); outlined.set("{"+XL+"}href",link)
         live.append(t)
         font, glyphs, _, k=shaped(s,family,weight,size,tracking)
         gs=font.getGlyphSet()
@@ -101,7 +101,7 @@ class Slide:
         for r,g in [(self.root,self.g),(self.outlined,self.og)]:
             clip=E.SubElement(r.find(tag("defs")),tag("clipPath"),id="project-cover-clip")
             E.SubElement(clip,tag("rect"),x="540",y="451",width="442",height="232",rx="39")
-            img=E.SubElement(g,tag("image"),x="540",y="451",width="442",height="232",preserveAspectRatio="xMidYMid meet")
+            img=E.SubElement(g,tag("image"),x="540",y="451",width="442",height="232",preserveAspectRatio="xMidYMid slice")
             img.set("clip-path","url(#project-cover-clip)"); img.set("{"+XL+"}href",data)
     def save(self,live,outlined):
         E.ElementTree(self.root).write(str(live),encoding="UTF-8",xml_declaration=True)
@@ -112,14 +112,14 @@ def render(d, cover, out):
     white="#F6FAF2"; sage="#A6CDB7"; dark="#13222B"; green="#386A58"
     a=Slide("01-what")
     a.block(title,82,390,905,1,H,110,64,400,-5,white)
-    a.block(d["what"]["supporting"],82,482,450,3,H,40,35,400,-5,white,1.15)
+    a.block(d["what"]["supporting"],82,482,450,3,H,40,35,400,-1,white,1.15)
     a.cover(cover)
     slides=[("01-what",a)]
     for name, label, key in [("02-why","Why?","why"),("03-how","How?","how")]:
         b=Slide(name)
         b.block(title,89,169,545,1,H,56,32,300,-3,white)
         b.line(label,117,380,H,64,500,-3,green)
-        b.block(d[key]["headline"],408,375,530,2,H,50,39,300,-6.17904,"#000000",1,True)
+        b.block(d[key]["headline"],408,375,530,2,H,50,39,300,-1.5,"#000000",1,True)
         for j,p in enumerate(d[key]["points"]):
             middle=[550,689,814][j]
             b.line("%02d"%(j+1),152,middle+11,I,41,700,0,"#EAF4E7")
@@ -131,26 +131,64 @@ def render(d, cover, out):
     y=525
     for role,names in [("BUILDER",d["learn_more"]["builders"]),("RUNNER",d["learn_more"]["runners"])]:
         if not names: continue
-        b.line(role,153,y,H,20,700,0,"#000000")
+        if role == "RUNNER" and len(names) > 1:
+            role = "RUNNERS"
+        b.line(role,153,y,H,30,700,0,"#000000")
         for j,n in enumerate(names):
             if y+(j//3)*41>680: raise ValueError("Contributor list exceeds available rows; request layout approval.")
-            b.block(n,327+(j%3)*185,y+(j//3)*41,177,1,H,20,14,400,-1,dark)
+            b.block(n,332+(j%3)*207,y+(j//3)*41,201,1,H,30,14,400,0,dark)
         y+=max(1,(len(names)+2)//3)*41+15
-    b.block(d["learn_more"]["cta"],153,max(700,y+18),790,1,H,33,26,400,0,"#285A45",link=d["github_url"])
+    cta_y = max(700, y + 18)
+    b.block(d["learn_more"]["cta"],153,cta_y,790,1,H,33,26,400,0,"#285A45")
+    link_label = "CLICK LINK"
+    link_x, link_y, link_size = 153, cta_y + 44, 32
+    b.line(link_label,link_x,link_y,H,link_size,700,0,"#285A45",link=d["github_url"])
+    link_width = width(link_label,H,700,link_size,0)
     slides.append(("04-learn-more",b))
+
     out.mkdir(parents=True,exist_ok=True)
-    writer=PdfWriter()
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp=Path(tmp)
-        for name,slide in slides:
-            svg=out/(name+".svg"); outlined=tmp/(name+".svg"); pdf=tmp/(name+".pdf")
-            slide.save(svg,outlined)
-            subprocess.run(["inkscape",str(outlined),"--export-area-page","--export-type=pdf","--export-filename="+str(pdf)],check=True)
-            writer.append(str(pdf))
-        final=out/"carousel-final.pdf"
-        writer.write(str(final)); writer.close()
-    if len(PdfReader(final).pages)!=4: raise ValueError("Expected four PDF pages")
-    print("Generated 4 SVGs and",final)
+    with tempfile.TemporaryDirectory(dir=out) as tmp:
+        tmp = Path(tmp)
+        previews = tmp / "preview"
+        previews.mkdir()
+        sheet = Image.new("RGB", (1080, 1080))
+        with PdfWriter() as writer:
+            for index, (name, slide) in enumerate(slides):
+                outlined = tmp / (name + "-outlined.svg")
+                pdf = tmp / (name + ".pdf")
+                png = previews / (name + ".png")
+                slide.save(tmp / (name + ".svg"), outlined)
+                for kind, target in (("pdf", pdf), ("png", png)):
+                    subprocess.run(
+                        ["inkscape", str(outlined), "--export-area-page",
+                         "--export-type=" + kind, "--export-filename=" + str(target)],
+                        check=True,
+                    )
+                writer.append(str(pdf))
+                with Image.open(png) as preview:
+                    if preview.size != (1080, 1080):
+                        raise ValueError(f"Unexpected preview dimensions for {name}: {preview.size}")
+                    tile = preview.convert("RGB").resize((540, 540), Image.Resampling.LANCZOS)
+                    sheet.paste(tile, (index % 2 * 540, index // 2 * 540))
+            page = writer.pages[3]
+            x_scale = float(page.mediabox.width) / 1080
+            y_scale = float(page.mediabox.height) / 1080
+            rect = (link_x * x_scale, (1080 - link_y - 4) * y_scale,
+                    (link_x + link_width) * x_scale, (1080 - link_y + link_size) * y_scale)
+            writer.add_annotation(3, Link(rect=rect, url=d["github_url"], border=[0, 0, 0]))
+            final = tmp / "carousel-final.pdf"
+            writer.write(str(final))
+        if len(PdfReader(final).pages) != 4:
+            raise ValueError("Expected four PDF pages")
+        sheet.save(previews / "contact-sheet.png")
+        output_previews = out / "preview"
+        output_previews.mkdir(exist_ok=True)
+        for png in previews.iterdir():
+            png.replace(output_previews / png.name)
+        for name, _ in slides:
+            (tmp / (name + ".svg")).replace(out / (name + ".svg"))
+        final.replace(out / final.name)
+    print("Generated four SVGs, a PDF, four PNGs and a contact sheet in", out)
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument("data",type=Path); p.add_argument("--output",type=Path,required=True); a=p.parse_args()
