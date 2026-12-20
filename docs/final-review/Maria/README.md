@@ -2,16 +2,16 @@
 
 ## (1) Motivation for Joining OpenLoop
 
-회사에서 콘텐츠 제작을 자동화하는 프로젝트를 진행하면서, 다른 사람들은 어떤 기준으로 광고를 기획하고 홍보 콘텐츠를 만드는지 궁금했다. OpenLoop에 참여한 건 내가 시도한 방식을 나누고, 마케터 동료들이 실제로 일하는 방식도 배우고 싶어서였다. 특히 개발자인 나에게는 자연스러운 과정이 비개발자에게는 어디서부터 어려워지는지, 같은 도구를 함께 써 보며 알아보고 싶었다.
+When I joined OpenLoop, I was working on a project at my company to automate content production. I wanted to share what I had tried and learn how marketers plan ads and decide how to promote a project. I was also curious about which parts of my workflow felt straightforward to me as a developer but were difficult for someone without a technical background. Working on the same tools together gave me a chance to see that firsthand.
 
 ## (2) Process and Challenges of Building the Workflow
 
-개발자로서 가장 고민한 건 구현 방법보다 ‘어떻게 하면 스크롤하던 사람이 잠깐 멈춰 프로젝트를 보게 할 수 있을까?’였다. 방향을 잡은 계기는 동료가 추천한 모션 제작 사이트였다. 빠르게 모션을 만드는 모습을 보면서, SVG를 코드로 그리듯 움직임도 일정한 규칙으로 만들 수 있겠다는 생각이 들었다. 그래서 프로젝트마다 영상 소스를 새로 준비하는 대신, 한 번 정의한 움직임에 다른 프로젝트의 콘텐츠를 넣어 적은 비용으로 소개 영상을 만들 수 있도록 설계했다. [프로젝트 모션 생성 워크플로](https://github.com/Pseudo-Lab/Open-Loop/tree/main/workflows/Maria/project-motion-generator)
+The hardest question for me was what would make someone stop scrolling long enough to look at a project. A teammate recommended a site for quickly creating motion graphics. Watching it in action gave me an idea. Just as I could draw an SVG with code, I could define how elements move and reuse that motion with another project’s content. That became the basis for my workflow. I could make a short animated introduction at low cost without sourcing new footage for every project. [Project motion generator workflow](https://github.com/Pseudo-Lab/Open-Loop/tree/main/workflows/Maria/project-motion-generator)
 
-내가 놓친 건 영상을 만드는 환경이었다. 나는 Mac에서 Codex와 Claude로 워크플로를 실행하는 데 익숙했고, 그 환경을 기준으로 만들었다. 그런데 Windows를 쓰는 팀원은 완성된 영상이 어떤지 보기도 전에 설치 단계에서 막혔다. 내가 가장 오래 고민한 건 영상의 첫 장면이었지만, 동료가 실제로 처음 마주한 화면은 터미널이었다.
+I built and tested the workflow on my Mac, where I was used to running it with Codex and Claude. I overlooked what it would take to run it on Windows. I had spent a lot of time thinking about the first frame of the video. When a teammate tried the workflow on Windows, the first thing they saw was a terminal, and they got stuck during setup before they could see a single frame.
 
 ## (3) Feedback and Improvements to the Workflow
 
-팀원들의 피드백을 바탕으로 macOS와 Windows의 설치 안내를 나누고, 렌더링 전에 필요한 프로그램이 준비됐는지 확인하는 사전 점검 절차를 추가했다. 실제 Windows 환경에서 실행을 막던 오류도 수정했다. 사용자가 오류 메시지만 보고 원인을 추측하는 대신, 무엇이 빠졌고 다음에 무엇을 해야 하는지 알 수 있도록 하는 데 집중했다. [11주차 피드백과 개선 기록](https://github.com/Pseudo-Lab/Open-Loop/blob/main/docs/future-imp/Maria/README.md)
+After my teammates tested the workflow, I wrote separate setup instructions for macOS and Windows, added a check that flags missing software before rendering, and fixed errors that surfaced on a Windows machine. I wanted someone who hit a setup problem to know what was missing and what to do next without having to interpret an unfamiliar error message. [Week 11 feedback and improvements](https://github.com/Pseudo-Lab/Open-Loop/blob/main/docs/future-imp/Maria/README.md)
 
-다음으로 개선하고 싶은 부분은 터미널에 익숙하지 않은 사람의 경험이다. 데스크톱에서 프로젝트 정보를 입력하고, 미리보기를 확인한 뒤, 영상을 내보낼 수 있다면 마케터가 더 독립적으로 이 도구를 쓸 수 있을 것 같다. 이번 프로젝트에서 가장 의미 있었던 건 내가 자동화할 수 있는 범위를 넓힌 것보다, 다른 사람이 내 도움 없이 첫 영상 한 편을 완성하려면 무엇이 필요한지 직접 보게 된 점이다.
+The next thing I’d like to improve is the experience for people who rarely use a terminal. I’d like a marketer to be able to enter project details, preview the video, and export it from a desktop interface. The most valuable part of OpenLoop for me was watching someone else try my tool. It showed me what they needed to finish their first video without me sitting beside them.
