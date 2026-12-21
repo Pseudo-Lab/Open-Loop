@@ -105,7 +105,7 @@ Field-by-field examples: the `content.json` of each project in `examples/`.
 
 When no template fits the story, add a function to `build.py`, register it in `TEMPLATES`,
 and add its required fields and limits to `LIMITS` (and to the table above).
-Then run `pipeline/regress.py` to make sure older examples didn't change.
+Then run `pipeline/make_preview.py` (updates `preview.html`) and `pipeline/regress.py` to make sure older examples didn't change.
 
 ## QA
 
