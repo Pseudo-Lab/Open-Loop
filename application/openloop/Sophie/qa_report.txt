@@ -1,0 +1,20 @@
+QA REPORT
+
+[Contrast]
+  PASS  Panel vs. background (non-text): 11.6:1 (min 3.0:1)
+  PASS  Accent vs. panel (illustration): 3.8:1 (min 3.0:1)
+  PASS  Ink text vs. panel: 14.3:1 (min 4.5:1)
+  PASS  Accent large text (>=24px bold) vs. panel: 3.8:1 (min 3.0:1)
+  PASS  White text vs. background: 8.3:1 (min 4.5:1)
+  PASS  Highlight text vs. background: 8.2:1 (min 4.5:1)
+
+[Font size]
+  PASS  smallest = 24px (min 24px)
+
+[Text overflow]
+  PASS  no text exceeds its box
+
+[Text overlap]
+  PASS  no text overlaps other text
+
+RESULT: PASS
