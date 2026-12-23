@@ -8,9 +8,14 @@
 - [Render data](v2/carousel-data.json) and [source information](v2/inputs/source-information.md)
 - [Workflow and original test fixture](../../../workflows/Alice/linkedin-carousel-automated-v2/projects/science-agent-leaderboard/)
 
-## Render status
+## V2 review export
 
-The v2 fixture includes the approved copy selections and render data for a previous test. The original cover image is absent from the repository checkout, and a v2 SVG/PDF export could not be verified for this submission.
+- [Cover image](v2/inputs/project-cover.png)
+- [Four-page carousel PDF](v2/output/carousel-final.pdf)
+- Editable SVGs · [WHAT](v2/output/01-what.svg) · [WHY](v2/output/02-why.svg) · [HOW](v2/output/03-how.svg) · [LEARN MORE](v2/output/04-learn-more.svg)
+
+The v2 renderer used Alice’s supplied cover and the existing copy selections. The PDF has four pages, and the link annotation on slide 4 points to the Science Agent Leaderboard repository. The validator flagged eight runner names on slide 4 at 24–28 px against the provisional 30 px minimum. Mobile readability and publication approval remain open.
+
 
 ## Earlier v1 application
 
