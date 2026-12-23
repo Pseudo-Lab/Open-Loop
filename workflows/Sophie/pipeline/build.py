@@ -525,6 +525,31 @@ def font_css():
 
 OVERLAPS = []   # filled by render_and_measure: text boxes that collide on a card
 
+# Text checks. Shared with preview.html, so both give the same result: JS measures in the browser, Python judges.
+# (the overlap box is trimmed top/bottom so stacked lines with normal line height don't count)
+WIDTHS_JS = """(root) => [...(root || document).querySelectorAll('text[data-maxw]')].map(e => {
+                const b = e.getBBox(); return {t: e.textContent, w: Math.round(b.width), max: +e.dataset.maxw,
+                right: Math.round(b.x + b.width)}; })"""
+BOXES_JS = """(root) => [...(root || document).querySelectorAll('text')].filter(e => e.getNumberOfChars())
+                .map(e => { const b = e.getBBox();
+                  return {t: e.textContent.trim(), x0: b.x, x1: b.x + b.width, y0: b.y + b.height * 0.2, y1: b.y + b.height * 0.8}; })"""
+
+
+def find_overflow(name, widths):
+    return [f"{name}: '{r['t'][:40]}' width {r['w']} > {r['max']}" for r in widths
+            if r["w"] > r["max"] or r["right"] > W - M + 2]
+
+
+def find_overlaps(name, boxes):
+    """compare the ink area of every pair of text elements"""
+    found = []
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            a, b2 = boxes[i], boxes[j]
+            if min(a["x1"], b2["x1"]) - max(a["x0"], b2["x0"]) > 2 and min(a["y1"], b2["y1"]) - max(a["y0"], b2["y0"]) > 2:
+                found.append(f"{name}: '{a['t'][:25]}' overlaps '{b2['t'][:25]}'")
+    return found
+
 
 async def render_and_measure():
     out = ROOT / "png"; out.mkdir(exist_ok=True)
@@ -539,22 +564,8 @@ async def render_and_measure():
             await pg.set_content(f"<html><body style='margin:0'>{svg.read_text(encoding='utf-8')}</body></html>")
             await pg.evaluate("document.fonts.ready")
             await pg.wait_for_timeout(200)
-            res = await pg.evaluate("""() => [...document.querySelectorAll('text[data-maxw]')].map(e => {
-                const b = e.getBBox(); return {t: e.textContent, w: Math.round(b.width), max: +e.dataset.maxw,
-                right: Math.round(b.x + b.width)}; })""")
-            for r in res:
-                if r["w"] > r["max"] or r["right"] > W - M + 2:
-                    overflow.append(f"{svg.stem}: '{r['t'][:40]}' width {r['w']} > {r['max']}")
-            # text-overlap check: compare the ink area of every pair of text elements
-            # (the box is trimmed top/bottom so stacked lines with normal line height don't count)
-            boxes = await pg.evaluate("""() => [...document.querySelectorAll('text')].filter(e => e.getNumberOfChars())
-                .map(e => { const b = e.getBBox();
-                  return {t: e.textContent.trim(), x0: b.x, x1: b.x + b.width, y0: b.y + b.height * 0.2, y1: b.y + b.height * 0.8}; })""")
-            for i in range(len(boxes)):
-                for j in range(i + 1, len(boxes)):
-                    a, b2 = boxes[i], boxes[j]
-                    if min(a["x1"], b2["x1"]) - max(a["x0"], b2["x0"]) > 2 and min(a["y1"], b2["y1"]) - max(a["y0"], b2["y0"]) > 2:
-                        OVERLAPS.append(f"{svg.stem}: '{a['t'][:25]}' overlaps '{b2['t'][:25]}'")
+            overflow += find_overflow(svg.stem, await pg.evaluate(WIDTHS_JS))
+            OVERLAPS.extend(find_overlaps(svg.stem, await pg.evaluate(BOXES_JS)))
             starts = await pg.evaluate("""() => [...document.querySelectorAll('text')].map(e =>
                 e.getNumberOfChars() ? Math.round(e.getStartPositionOfChar(0).x * 10) / 10 : null)""")
             fig = ROOT / "figma" / svg.name
@@ -572,29 +583,14 @@ async def render_and_measure():
     return overflow
 
 
-def main():
-    errors, warnings = validate(C)
-    for w in warnings:
-        print(f"WARNING  {w}")
-    if errors:
-        print("INPUT CHECK FAILED: fix content.json, then build again. Nothing was drawn.")
-        for e in errors:
-            print(f"  ERROR  {e}")
-        sys.exit(2)
-    for d in ("figma", "render"):
-        (ROOT / d).mkdir(exist_ok=True)
-    css = font_css()
-    for i, card in enumerate(C["cards"], 1):
-        inner = "\n".join(TEMPLATES[card["type"]](card, i))
-        head = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-        (ROOT / "figma" / f"card{i:02d}.svg").write_text(head + inner + "</svg>", encoding="utf-8")
-        (ROOT / "render" / f"card{i:02d}.svg").write_text(head + css + inner + "</svg>", encoding="utf-8")
-    try:
-        overflow = asyncio.run(render_and_measure())
-    except Exception as e:  # e.g. Chromium not installed
-        print(f"WARNING: browser rendering failed ({e.__class__.__name__}).")
-        overflow = None
+def draw_card(card, i):
+    """one card as (svg opening tag, svg content)"""
+    head = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+    return head, "\n".join(TEMPLATES[card["type"]](card, i))
 
+
+def qa_report(overflow):
+    """QA report as (lines, number of FAILs). overflow is None when there was no browser to measure in."""
     R = T["rules"]
     checks = [("Panel vs. background (non-text)", K["panel"], K["bg_mid"], R["min_nontext_contrast"]),
               ("Accent vs. panel (illustration)", K["accent"], K["panel"], R["min_nontext_contrast"]),
@@ -616,6 +612,32 @@ def main():
         lines += ["", "[Text overlap]"] + ([f"  FAIL  {o}" for o in OVERLAPS] or ["  PASS  no text overlaps other text"])
     fails = sum(l.strip().startswith("FAIL") for l in lines)
     lines += ["", f"RESULT: {'PASS' if fails == 0 else str(fails) + ' FAIL'}"]
+    return lines, fails
+
+
+def main():
+    errors, warnings = validate(C)
+    for w in warnings:
+        print(f"WARNING  {w}")
+    if errors:
+        print("INPUT CHECK FAILED: fix content.json, then build again. Nothing was drawn.")
+        for e in errors:
+            print(f"  ERROR  {e}")
+        sys.exit(2)
+    for d in ("figma", "render"):
+        (ROOT / d).mkdir(exist_ok=True)
+    css = font_css()
+    for i, card in enumerate(C["cards"], 1):
+        head, inner = draw_card(card, i)
+        (ROOT / "figma" / f"card{i:02d}.svg").write_text(head + inner + "</svg>", encoding="utf-8")
+        (ROOT / "render" / f"card{i:02d}.svg").write_text(head + css + inner + "</svg>", encoding="utf-8")
+    try:
+        overflow = asyncio.run(render_and_measure())
+    except Exception as e:  # e.g. Chromium not installed
+        print(f"WARNING: browser rendering failed ({e.__class__.__name__}).")
+        overflow = None
+
+    lines, fails = qa_report(overflow)
     (ROOT / "qa_report.txt").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
     import shutil

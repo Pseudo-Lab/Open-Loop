@@ -8,8 +8,8 @@ Works with any AI assistant that can run Python: Claude, Claude Code, Codex or C
 3. Fill in the lines marked < > and paste the block below.
 
 > **ChatGPT on the web:** its Python sandbox usually can't install Playwright/Chromium. You will get the Figma SVGs
-> and the input check, but no PNG, no PDF and no overflow/overlap check. Open the SVGs in a browser or Figma to
-> review them, and run `build.py` on your own computer (see README → Setup) before posting.
+> and the input check, but no PNG, no PDF and no overflow/overlap check. Open `preview.html`
+> from this folder and load the `content.json` to review the cards with those checks, and run `build.py` on your own computer (see README → Setup) before posting.
 
 ````
 # Task
@@ -26,8 +26,9 @@ Turn a Pseudo Lab project's GitHub README into a 4-card English LinkedIn carouse
   (macOS/Linux: python3; Windows: python or py.)
   If the Chromium download is blocked but Chrome is installed, set CHROME_PATH to it (see README → Setup).
   If the browser can't be installed, build.py still makes the Figma SVGs. Tell me what was skipped.
-  If Python can't run at all, stop and tell me. Don't rebuild the renderer in another language unless I ask;
-  anything made without build.py has had no automatic QA, so say so.
+  If Python can't run at all, tell me and use the preview: wherever a step says to build, write content.json and ask me
+  to open preview.html, load content.json and tell you what it reports. Don't rebuild the renderer in another language.
+  Remind me that the final PNG and PDF still need build.py on a computer with Python.
 - Work in the working folder above (create it). Any folder works; examples/<project-name>/ is the default.
 
 # Steps. Stop at every [HUMAN] gate and wait for my answer.
@@ -47,7 +48,7 @@ Turn a Pseudo Lab project's GitHub README into a 4-card English LinkedIn carouse
    Then show me the copy in the chat, say which lines you shortened, and list any build.py WARNING.
    [HUMAN] Wait for my explicit OK on the copy.
 3. Build: apply any changes I asked for and run python3 pipeline/build.py <working folder>.
-   Fix every QA FAIL and rebuild. Do not change approved wording without asking me. If you changed build.py, run python3 pipeline/regress.py.
+   Fix every QA FAIL and rebuild. Do not change approved wording without asking me. If you changed build.py, run python3 pipeline/make_preview.py and python3 pipeline/regress.py.
 4. Visual check: look at contact_sheet.png yourself (balance, empty space, one focal point per card).
    Point out anything that might look off before I look.
    [HUMAN] Show me the contact sheet. Also ask me to check one card on a phone.

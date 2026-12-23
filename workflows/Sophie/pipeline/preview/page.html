@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-hash" content="{{SOURCE_HASH}}">
+<meta name="engine-version" content="{{ENGINE_VERSION}}">
+<title>Card preview · Pseudo Lab carousel</title>
+<!--
+  GENERATED FILE. Don't edit it. Change pipeline/preview/ or pipeline/build.py, then run: python3 pipeline/make_preview.py
+  Contains Pyodide {{ENGINE_VERSION}} (Python for the browser), Mozilla Public License 2.0, unmodified.
+  Source: https://github.com/pyodide/pyodide
+  Fonts: SIL Open Font License, see pipeline/fonts/.
+-->
+<style>
+:root { --green: #0B372A; --accent: #008C5D; --ink: #13222B; --paper: #F1F0EC; --line: #cfd3cd; --bad: #A3261B; --warn: #7A5200; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "IBM Plex Sans KR", system-ui, sans-serif; }
+header { background: var(--green); color: #F6FAF2; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+h1 { font: 600 22px/1.3 "Hepta Slab", Georgia, serif; margin: 0; }
+header p { margin: 0; color: #F5FBCC; font-weight: 600; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 20px; align-items: center; }
+button, select, .file { font: inherit; min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.file { display: inline-flex; align-items: center; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, .file:focus-within, .card:focus-visible { outline: 3px solid #13222B; outline-offset: 2px; }
+main { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 20px; padding: 0 20px 32px; align-items: start; }
+#status { border-left: 5px solid var(--line); background: #fff; padding: 12px 16px; margin-bottom: 16px; border-radius: 0 8px 8px 0; }
+#status.ok { border-color: var(--accent); } #status.bad { border-color: var(--bad); } #status.warn { border-color: #B98200; }
+#status strong { display: block; }
+#status ul { margin: 6px 0 0; padding-left: 20px; overflow-wrap: anywhere; }
+#status .e { color: var(--bad); } #status .w { color: var(--warn); }
+#status pre { white-space: pre-wrap; font-size: 13px; margin: 8px 0 0; }
+#cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+#cards.old { opacity: .35; }
+.card { padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: none; min-height: 0; cursor: zoom-in; display: block; width: 100%; }
+.card svg, dialog svg { display: block; width: 100%; height: auto; }
+label.t { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea { width: 100%; height: 70vh; font: 14px/1.5 "Roboto Mono", Consolas, Menlo, monospace; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); resize: vertical; }
+dialog { padding: 0; border: 0; width: min(1080px, 96vw, 76.8vh); background: none; cursor: zoom-out; }
+dialog::backdrop { background: rgba(10, 45, 39, .85); }
+#measure { position: absolute; left: -20000px; top: 0; width: 1080px; visibility: hidden; }
+body.drag { outline: 6px dashed var(--accent); outline-offset: -6px; }
+@media (max-width: 1200px) { #cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } .edit { order: 2; } textarea { height: 45vh; } }
+</style>
+</head>
+<body>
+<header><h1>Card preview</h1><p>Preview only. Build with build.py before posting.</p></header>
+<div class="bar">
+  <label class="file">Open content.json<input type="file" id="file" accept=".json,application/json"></label>
+  <select id="example" aria-label="Load an example"></select>
+  <button id="save" type="button">Save content.json</button>
+</div>
+<main>
+  <section class="edit"><label class="t" for="json">content.json (edit or paste here)</label>
+    <textarea id="json" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></section>
+  <section><div id="status" role="status"><strong>Starting. This takes a few seconds.</strong></div><div id="cards"></div></section>
+</main>
+<dialog id="zoom" aria-label="Enlarged card"></dialog>
+<div id="measure" aria-hidden="true"></div>
+<noscript>This preview needs JavaScript.</noscript>
+<script type="application/json" id="kit">{{KIT}}</script>
+<script type="application/json" id="examples">{{EXAMPLES}}</script>
+<script type="application/json" id="engine">{{ENGINE}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = id => JSON.parse($(id).textContent);
+const examples = data("examples");
+let py, widthsOf, boxesOf, timer;
+
+async function unpack(b64) {   // base64 + gzip -> bytes
+  const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+}
+
+function status(kind, title, items = [], report = "") {
+  const s = $("status");
+  s.className = kind;
+  s.replaceChildren(Object.assign(document.createElement("strong"), { textContent: title }));
+  if (items.length) {
+    const ul = document.createElement("ul");
+    for (const [cls, text] of items) ul.append(Object.assign(document.createElement("li"), { className: cls, textContent: text }));
+    s.append(ul);
+  }
+  if (report) {
+    const d = document.createElement("details");
+    d.append(Object.assign(document.createElement("summary"), { textContent: "Full QA report" }),
+             Object.assign(document.createElement("pre"), { textContent: report }));
+    s.append(d);
+  }
+}
+
+async function start() {
+  // Everything the Python engine needs is inside this file: nothing is downloaded and nothing is sent anywhere.
+  const types = { mjs: "text/javascript", wasm: "application/wasm", json: "application/json", zip: "application/zip" };
+  const files = {};
+  for (const [name, b64] of Object.entries(data("engine")))
+    files[name] = new Blob([await unpack(b64)], { type: types[name.split(".").pop()] });
+  const realFetch = window.fetch;
+  window.fetch = (url, opt) => {
+    const f = files[String(url.url || url).split("/").pop()];
+    return f ? Promise.resolve(new Response(f)) : realFetch(url, opt);
+  };
+  const load = name => import(URL.createObjectURL(files[name]));
+  const [{ loadPyodide }, engine] = await Promise.all([load("pyodide.mjs"), load("pyodide.asm.mjs")]);
+  py = await loadPyodide({
+    indexURL: "https://packed.invalid/", createPyodideModule: engine.default,
+    stdLibURL: URL.createObjectURL(files["python_stdlib.zip"]), lockFileContents: await files["pyodide-lock.json"].text(),
+  });
+  window.fetch = realFetch;
+  for (const [name, b64] of Object.entries(data("kit"))) {
+    const path = "/kit/pipeline/" + name;
+    py.FS.mkdirTree(path.replace(/\/[^/]*$/, ""));
+    py.FS.writeFile(path, await unpack(b64));
+  }
+  py.runPython(py.FS.readFile("/kit/pipeline/preview/bridge.py", { encoding: "utf8" }));
+  const kit = JSON.parse(call("setup"));
+  widthsOf = (0, eval)("(" + kit.widths_js + ")");   // the measuring code comes from build.py
+  boxesOf = (0, eval)("(" + kit.boxes_js + ")");
+  document.head.insertAdjacentHTML("beforeend", kit.fonts);
+  await Promise.all([...document.fonts].map(f => f.load()));
+}
+
+function call(name, ...args) {
+  const f = py.globals.get(name);
+  try { return f(...args); } finally { f.destroy(); }
+}
+
+function render() {
+  if (!py) return;
+  const r = JSON.parse(call("draw", $("json").value));
+  const warnings = r.warnings.map(w => ["w", "Warning: " + w]);
+  if (r.errors.length) {
+    const had = $("cards").children.length;
+    $("cards").className = "old";
+    status("bad", "Input check failed. Fix content.json." + (had ? " The faded cards are the last version that worked." : ""),
+           [...r.errors.map(e => ["e", e]), ...warnings]);
+    return;
+  }
+  const measured = r.cards.map(svg => {              // measure at full size, as build.py does
+    $("measure").innerHTML = svg;
+    return { widths: widthsOf($("measure")), boxes: boxesOf($("measure")) };
+  });
+  $("measure").replaceChildren();
+  $("cards").className = "";
+  $("cards").replaceChildren(...r.cards.map((svg, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "card"; b.innerHTML = svg;
+    b.setAttribute("aria-label", `Card ${i + 1}, enlarge`);
+    b.onclick = () => { $("zoom").innerHTML = svg; $("zoom").showModal(); };
+    return b;
+  }));
+  const qa = JSON.parse(call("judge", JSON.stringify(measured)));
+  const fails = [];
+  let section = "";                                  // e.g. "Text overflow", from the report's [headings]
+  for (const l of qa.lines) {
+    if (l.startsWith("[")) section = l.slice(1, -1);
+    if (l.trim().startsWith("FAIL")) fails.push(["e", `${section}: ${l.trim().replace(/^FAIL\s+/, "")}`]);
+  }
+  status(qa.fails ? "bad" : warnings.length ? "warn" : "ok",
+         qa.fails ? `${qa.fails} problem${qa.fails > 1 ? "s" : ""} to fix` :
+         warnings.length ? "Checks passed, with something to look at" : "Checks passed", [...fails, ...warnings], qa.lines.join("\n"));
+}
+
+function show(text) { $("json").value = text; render(); }
+async function open(file) { if (file) { show(await file.text()); $("example").value = ""; } }
+
+$("example").append(new Option("Load an example…", ""), ...Object.keys(examples).map(n => new Option(n, n)));
+$("example").onchange = e => { if (e.target.value) show(examples[e.target.value]); };
+$("file").onchange = e => { open(e.target.files[0]); e.target.value = ""; };
+$("json").oninput = () => { $("example").value = ""; clearTimeout(timer); timer = setTimeout(render, 400); };
+$("zoom").onclick = () => $("zoom").close();
+$("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([$("json").value], { type: "application/json" }));
+  a.download = "content.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("drag"); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("drag"); });
+addEventListener("drop", e => { e.preventDefault(); document.body.classList.remove("drag"); open(e.dataTransfer.files[0]); });
+
+$("json").value = examples.openloop; $("example").value = "openloop";
+start().then(render).catch(e => {
+  console.error(e);
+  status("bad", "The preview couldn't start in this browser.",
+         [["e", String(e.message || e)], ["", "Update the browser, or try the latest Chrome or Edge."]]);
+});
+</script>
+</body>
+</html>

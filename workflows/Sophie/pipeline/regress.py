@@ -1,10 +1,12 @@
 """Regression check: run after changing build.py or tokens.json.
 Rebuilds every example in a temporary copy and compares the new PNGs with the committed ones.
+Also checks that preview.html was made from the current build.py (if not: python3 pipeline/make_preview.py).
 Usage:  python3 pipeline/regress.py
 A card that changed is not always wrong, but a person should look at it before committing.
 """
 import pathlib, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageChops
+import make_preview
 
 KIT = pathlib.Path(__file__).resolve().parent
 examples = sorted(p for p in (KIT.parent / "examples").iterdir() if (p / "content.json").exists())
@@ -25,4 +27,6 @@ for ex in examples:
             if status == "CHANGED":
                 changed.append(f"{ex.name}/{old.name}")
 print(f"\nRESULT: {'no visual changes' if not changed else str(len(changed)) + ' card(s) changed: review before committing'}")
-sys.exit(1 if changed else 0)
+stale = not make_preview.is_current()
+print("PREVIEW: " + ("OUT OF DATE. Run python3 pipeline/make_preview.py and commit preview.html" if stale else "up to date"))
+sys.exit(1 if changed or stale else 0)
