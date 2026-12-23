@@ -1,0 +1,38 @@
+name: Alice carousel render check
+description: Render and validate the OpenLoop example and upload the review files.
+
+runs:
+  using: composite
+  steps:
+  - uses: actions/setup-python@v5
+    with:
+      python-version: '3.12'
+
+  - name: Install dependencies
+    shell: bash
+    working-directory: workflows/Alice/linkedin-carousel-automated-v2
+    run: |
+      sudo apt-get update
+      sudo apt-get install --yes --no-install-recommends inkscape
+      python -m pip install -r requirements.txt
+      python --version
+      inkscape --version
+
+  - name: Render the OpenLoop example
+    shell: bash
+    working-directory: workflows/Alice/linkedin-carousel-automated-v2
+    run: python scripts/render-carousel.py projects/openloop/carousel-data.json --output output/ci-openloop
+
+  - name: Validate the carousel
+    shell: bash
+    working-directory: workflows/Alice/linkedin-carousel-automated-v2
+    run: python scripts/validate-carousel.py output/ci-openloop
+
+  - name: Upload carousel for visual review
+    if: ${{ !cancelled() }}
+    uses: actions/upload-artifact@v4
+    with:
+      name: alice-openloop-carousel
+      path: workflows/Alice/linkedin-carousel-automated-v2/output/ci-openloop/
+      if-no-files-found: ignore
+      retention-days: 14
