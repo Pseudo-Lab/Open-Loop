@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "season": 13,
+  "project_name": "Science Agent Leaderboard",
+  "github_url": "https://github.com/Pseudo-Lab/Science-Agent-Leaderboard",
+  "project_page_url": "https://pseudo-lab.com/projects/18aed256-63fa-4ba0-8de0-bb9ce34fde93",
+  "what": {
+    "supporting": "Comparing scientific agents by performance and cost."
+  },
+  "why": {
+    "headline": "Understand how agents perform",
+    "points": [
+      "Measure correctness and resource costs",
+      "Examine failures, retries, and recovery",
+      "Test reliability across repeated runs"
+    ]
+  },
+  "how": {
+    "headline": "Evaluate, trace, and compare",
+    "points": [
+      "Define scientific benchmarks and metrics",
+      "Record observable agent execution traces",
+      "Compare baseline and Harness experiments"
+    ]
+  },
+  "learn_more": {
+    "builders": [
+      "Junho Gong"
+    ],
+    "runners": [
+      "Jinwoo Park",
+      "Bogeum Kim",
+      "Byeongju Chae",
+      "Inyoung Jang",
+      "Suhyeon Kwon",
+      "Jongmin Kim",
+      "Hagyeong Ham",
+      "Seonbin Park",
+      "Gayoung Kim"
+    ],
+    "cta": "Explore • Contribute • Build Together"
+  },
+  "project_image": "inputs/project-cover.png",
+  "selection": {
+    "what_id": "final-svg",
+    "why_id": "final-svg"
+  },
+  "approval": {
+    "brief": "approved",
+    "visual_copy": "approved"
+  }
+}

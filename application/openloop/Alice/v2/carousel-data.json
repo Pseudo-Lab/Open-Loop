@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "season": 13,
+  "project_name": "OpenLoop",
+  "github_url": "https://github.com/Pseudo-Lab/Open-Loop",
+  "project_page_url": "https://pseudo-lab.com/projects/f19e207c-1c3d-426b-b485-d1744655c7a0?tab=home",
+  "what": {
+    "supporting": "Making open-source projects accessible beyond borders."
+  },
+  "why": {
+    "headline": "Making projects globally accessible",
+    "points": [
+      "Bridge language and context gaps",
+      "Communicate technical work with clarity",
+      "Connect global audiences with projects"
+    ]
+  },
+  "how": {
+    "headline": "Build, test and refine",
+    "points": [
+      "Develop global storytelling formats",
+      "Standardize and test content workflows",
+      "Evaluate human–AI collaboration"
+    ]
+  },
+  "learn_more": {
+    "builders": [
+      "Alice Chang"
+    ],
+    "runners": [
+      "Maria Kim",
+      "Sophie Son"
+    ],
+    "cta": "Explore • Contribute • Build Together"
+  },
+  "project_image": "inputs/project-cover.png",
+  "selection": {
+    "what_id": "final-svg",
+    "why_id": "final-svg"
+  },
+  "approval": {
+    "brief": "approved",
+    "visual_copy": "approved"
+  }
+}
