@@ -183,7 +183,7 @@ OpenLoop’s reusable workflows, project outputs, and review records are organiz
 | --- | --- | --- |
 | [`workflows/`](workflows/) | Reusable workflows with setup instructions, templates, and scripts. | • [Alice’s LinkedIn Carousel Automated v2](workflows/Alice/linkedin-carousel-automated-v2/)<br>• [Maria’s Project Motion Generator](workflows/Maria/project-motion-generator/)<br>• [Sophie’s LinkedIn Carousel Workflow](workflows/Sophie/) |
 | [`application/`](application/) | Project outputs organized by project and contributor. | • [OpenLoop](application/openloop/)<br>• [Science Agent Leaderboard](application/science-agent-leaderboard/) |
-| [`docs/`](docs/) | Peer evaluations, workflow improvements, and final retrospectives. | • [Week 10 Evaluations](docs/workflow-evaluation-open-loop/)<br>• [Week 11 Improvements](docs/future-imp/)<br>• [Week 12 Final Reviews](docs/final-review/) |
+| [`docs/`](docs/) | Peer evaluations, workflow improvements, and final retrospectives. | • [Evaluations](docs/workflow-evaluation-open-loop/)<br>• [Improvements](docs/future-imp/)<br>• [Final Reviews](docs/final-review/) |
 
 ### Additional Resources
 
