@@ -105,8 +105,6 @@ OpenLoop set out to assemble a reusable **OpenLoop Toolkit** with the following 
 - **Standardized Content Workflow** — A repeatable process connecting Blog Translation → LinkedIn Post → LinkedIn Visual
 - **Human–AI Workflow** — A repository-based workflow combining human judgment, templates/rules, AI assistance, and automation where appropriate
 - **Workflow Documentation** — Instructions and templates that allow other Pseudo Lab members to reproduce the process
-- **QA & Evaluation Framework** — Criteria for evaluating accuracy, consistency, efficiency, AI/token usage, and human intervention
-- **Real Project Outputs** — Content produced by applying the OpenLoop workflow to selected Pseudo Lab projects
 
 > **Ultimately, success means that the OpenLoop workflow can be understood, reproduced, and adapted by Pseudo Lab projects beyond the original team.**
 
@@ -135,23 +133,6 @@ OpenLoop set out to assemble a reusable **OpenLoop Toolkit** with the following 
 # The OpenLoop Workflow
 
 > **Build manually. Standardize what works. Automate with purpose.**
-
-```text
-Blog Translation
-        ↓
-LinkedIn Post
-        ↓
-LinkedIn Visual
-        ↓
-QA & Human Review
-        ↓
-Publication
-        ↓
-Global Discovery
-        ↓
-GitHub Contribution
-        ↻
-```
 
 We began by experimenting with content manually, then introduced AI assistance and automation where they helped.
 
