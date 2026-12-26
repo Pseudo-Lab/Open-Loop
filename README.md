@@ -12,9 +12,21 @@
 
 **OpenLoop** is a Pseudo Lab community project that explores how **content storytelling and AI-assisted workflows** can bring open-source projects to global audiences! 
 
-Throughout the season, we will design, test, and document a repeatable workflow that transforms existing Pseudo Lab project content into English-language content for global discovery — while creating clearer pathways for potential contributors to discover and engage with projects through GitHub.
+Throughout Season 13, we designed, tested, and documented a repeatable workflow that transforms existing Pseudo Lab project content into English-language content for global audiences and helps potential contributors find and engage with projects on GitHub.
 
 > **Project Page: https://pseudo-lab.com/projects/f19e207c-1c3d-426b-b485-d1744655c7a0?tab=home**
+
+<br>
+
+## Apply OpenLoop to Your Pseudo Lab Project
+
+If you’re working on a Pseudo Lab Season project, use your GitHub README or project page to create an English LinkedIn carousel, caption, or short motion video. Choose the workflow for the assets you need, open its setup guide, and prepare the listed inputs. You can use the same project across multiple workflows.
+
+| Workflow | What you’ll create |
+| --- | --- |
+| [Alice · LinkedIn Carousel Automated v2](workflows/Alice/linkedin-carousel-automated-v2/) | A four-slide square LinkedIn carousel as editable SVGs and a PDF, plus an English LinkedIn caption. PNG previews and a contact sheet help you review the slides. |
+| [Maria · Project Motion Generator](workflows/Maria/project-motion-generator/) | A short 4:5 looping MP4 introducing your project, plus a thumbnail and suggested LinkedIn post text. |
+| [Sophie · GitHub README to LinkedIn Carousel](workflows/Sophie/) | A four-card English LinkedIn carousel in 4:5 format, with Figma-editable SVGs, PNGs, a PDF, and a 90–120-word LinkedIn caption. A browser preview lets you review the cards before exporting. |
 
 <br>
 
@@ -28,13 +40,13 @@ Across the community, projects continuously generate research, technical insight
 
 It requires a repeatable process for understanding project context, adapting content for global audiences, maintaining technical accuracy, and connecting content discovery with opportunities to contribute.
 
-OpenLoop explores how this process can be standardized, supported by AI where useful, tested and ultimately reused by other Pseudo Lab projects.
+During Season 13, OpenLoop explored how to standardize this process, use AI where it helped, and test whether other Pseudo Lab projects could reuse it.
 
 ### Our Goal
 
 > **Build a reusable human-AI content workflow that helps Pseudo Lab projects reach global audiences and connect with potential open-source contributors.**
 
-Rather than simply creating English content, OpenLoop aims to turn the **content-production process itself into a reusable workflow**.
+OpenLoop set out to make the **content-production process reusable** across Pseudo Lab projects.
 
 Our long-term goal is to enable any Pseudo Lab project to use the OpenLoop workflow when it is ready to reach global audiences — making it easier to publish English content, share project stories, and create new entry points for participation through GitHub.
 
@@ -45,9 +57,9 @@ Our long-term goal is to enable any Pseudo Lab project to use the OpenLoop workf
 > **Build manually. Standardize what works. Automate with purpose.**
 
 
-Throughout the season, we will first establish what good global content looks like, translate those learnings into a standardized process, and then experiment with repository-based AI workflows using **Codex or Claude Code**.
+During Season 13, we defined what effective content for global audiences looked like, turned those findings into a shared process, and experimented with repository-based AI workflows using **Codex and Claude Code**.
 
-The goal is not to automate every decision. Instead, we aim to identify repetitive parts of the process that AI can handle effectively while preserving human review for storytelling, technical accuracy, and final publication decisions.
+We identified repetitive steps that AI could support and kept human review for storytelling, technical accuracy, and final publication decisions.
 
 <br>
 
@@ -55,37 +67,37 @@ The goal is not to automate every decision. Instead, we aim to identify repetiti
 
 ### BUILD THE LOOP
 
-- Review existing Pseudo Lab content and global LinkedIn references
-- Explore effective post and visual formats for global audiences
-- Establish content criteria and global storytelling approaches
-- Develop and compare proposed OpenLoop content formats
+- Reviewed existing Pseudo Lab content and global LinkedIn references
+- Explored effective post and visual formats for global audiences
+- Established content criteria and global storytelling approaches
+- Developed and compared proposed OpenLoop content formats
 
 ### CURATE THE LOOP
 
-- Refine the selected approach into a standardized OpenLoop content format
-- Map the end-to-end content process and define common steps, guidelines, inputs, outputs, and QA criteria
-- Review example repositories and identify approaches to adopt, adapt, or avoid
-- Design the shared OpenLoop repository structure and divide workflow components and responsibilities
+- Refined the selected approach into a standardized OpenLoop content format
+- Mapped the end-to-end content process and defined common steps, guidelines, inputs, outputs, and QA criteria
+- Reviewed example repositories and identified approaches to adopt, adapt, or avoid
+- Designed the shared OpenLoop repository structure and divided workflow components and responsibilities
 
 ### DEVELOP THE LOOP
 
-- Develop assigned workflow components within the shared OpenLoop repository
-- Connect individual components into an end-to-end workflow
-- Test the integrated workflow using selected Pseudo Lab project content
-- Evaluate where human judgment, templates/rules, AI assistance, or automation are most effective
+- Developed assigned workflow components within the shared OpenLoop repository
+- Connected individual components into an end-to-end workflow
+- Tested the integrated workflow using selected Pseudo Lab project content
+- Evaluated where human judgment, templates/rules, AI assistance, or automation are most effective
 
 ### SCALE THE LOOP
 
-- Refine the workflow based on test results and remove unnecessary complexity or AI usage
-- Document the workflow, guidelines, templates, and supporting materials
-- Test whether others can reproduce the workflow using the documentation
-- Gather community feedback and apply the refined workflow to real Pseudo Lab projects
+- Refined the workflow based on test results and removed unnecessary complexity or AI usage
+- Documented the workflow, guidelines, templates, and supporting materials
+- Tested whether others can reproduce the workflow using the documentation
+- Gathered community feedback and applied the refined workflow to real Pseudo Lab projects
 
 <br>
 
 # Expected Outcomes
 
-By the end of the season, OpenLoop aims to establish a reusable **OpenLoop Toolkit** consisting of:
+OpenLoop set out to assemble a reusable **OpenLoop Toolkit** with the following components.
 
 - **Global Content Guidelines** — Principles for adapting Pseudo Lab project stories for global audiences
 - **Standardized Content Workflow** — A repeatable process connecting Blog Translation → LinkedIn Post → LinkedIn Visual
@@ -100,25 +112,23 @@ By the end of the season, OpenLoop aims to establish a reusable **OpenLoop Toolk
 
 # Weekly Roadmap
 
-> **Every Monday | 18:50–20:00 KST | ONLINE / OFFLINE**
-
-| Week | Stage | Date | Format | Key Activities | Expected Outcome |
-| --- | --- | --- | --- | --- | --- |
-| **W01** | OT | 2026.10.05 | OFFLINE | Project introduction & orientation; introduce the OpenLoop vision, milestones, and expected outcomes | Team alignment |
-| **W02** | BUILD | 2026.10.12 | ONLINE | Review existing Pseudo Lab assets; research and share LinkedIn content best practices connecting Blog and/or GitHub; identify approaches to global storytelling, content structure, and contribution pathways | Best-practice reference pool |
-| **W03** | BUILD | 2026.10.19 | ONLINE | Develop a proposed LinkedIn content format; apply each proposed format to the same selected Pseudo Lab project content; share and compare approaches | Individual content prototypes |
-| **W04** | BREAK | 2026.10.26 | — | Review proposed formats and vote on one approach to develop into the standardized OpenLoop content format | Selected content format |
-| **W05** | CURATE | 2026.11.02 | OFFLINE | Refine the selected approach into a standardized content format; map the end-to-end process; define common steps, guidelines, inputs, outputs, and QA criteria | Standardized OpenLoop content workflow |
-| **W06** | CURATE | 2026.11.09 | ONLINE | Review example repositories; identify approaches to adopt, adapt, or avoid; design the shared OpenLoop repository structure; divide workflow components and responsibilities | Repository architecture & responsibility map |
-| **W07** | DEVELOP | 2026.11.16 | ONLINE | Develop assigned workflow components within the shared repository; document implementation decisions; review components and dependencies with peers | Initial workflow components |
-| **W08** | DEVELOP | 2026.11.23 | ONLINE | Connect individual components into the first end-to-end OpenLoop workflow; review consistency across inputs, outputs, instructions, terminology, and QA | Integrated OpenLoop workflow |
-| **W09** | DEVELOP | 2026.11.30 | ONLINE | Test the integrated workflow using selected Pseudo Lab project content; record quality, consistency, processing time, AI/token usage, and human intervention; identify bottlenecks | Workflow test results |
-| **W10** | SCALE | 2026.12.07 | OFFLINE | Refine the workflow based on test results; identify unnecessary AI usage; finalize the balance between human-led, rule/template-based, AI-assisted, and automated tasks | Refined OpenLoop workflow |
-| **W11** | SCALE | 2026.12.14 | ONLINE | Document how to use the workflow; complete instructions, guidelines, templates, and supporting materials; define inputs, outputs, human review points, and QA | Workflow documentation |
-| **W12** | SCALE | 2026.12.21 | ONLINE | Test whether the workflow can be reproduced using the documentation alone; share with Pseudo Lab members and collect feedback | Reproducibility test & community feedback |
-| **W13** | SCALE | 2026.12.28 | OFFLINE | Apply the refined workflow to selected Pseudo Lab project content; incorporate final feedback; finalize the reusable workflow and documentation; conduct project retrospective | Final OpenLoop Toolkit |
-| **W14** | BREAK | 2027.01.04 | — | Prepare for final sharing and presentation | Presentation preparation |
-| **W15** | GRAND GATHERING | 2027.01.09 | OFFLINE | Share the OpenLoop project, workflow, findings, and outcomes with the wider community | Grand Gathering Event |
+| Week | Date | Key Activities |
+| --- | --- | --- |
+| **W01** | Oct 5, 2026 | Introduce the team to OpenLoop’s goals, milestones, and expected outcomes. |
+| **W02** | Oct 12, 2026 | Review existing Pseudo Lab content and share LinkedIn best practices for connecting posts with blogs or GitHub. Identify approaches to global storytelling, content structure, and contributor engagement. |
+| **W03** | Oct 19, 2026 | Each participant proposes a LinkedIn format and applies it to the same Pseudo Lab project. Compare the results for structure, storytelling, visuals, and ease of use. |
+| **W04** | Oct 26, 2026 | Break week. Review the proposed formats and vote on one to develop into the shared OpenLoop format. |
+| **W05** | Nov 2, 2026 | Refine the selected format and map the process from source content to publication. Define the steps, guidelines, inputs, outputs, and quality checks for blog translation, LinkedIn posts, and LinkedIn visuals. |
+| **W06** | Nov 10, 2026 | Share the GitHub-based content creation workflow and identify its limitations and opportunities for improvement. |
+| **W07** | Nov 16, 2026 | Build assigned components in the shared repository. Document where human judgment, templates, rules, AI assistance, or automation are used. Review each component with peers and identify dependencies. |
+| **W08** | Nov 23, 2026 | Connect the components into an end-to-end workflow. Check that inputs, outputs, instructions, terminology, and quality checks are consistent. Prepare the workflow for project testing. |
+| **W09** | Nov 30, 2026 | Test the workflow on selected Pseudo Lab projects. Record output quality, consistency, processing time, AI and token usage, and human intervention. Share findings and identify bottlenecks. |
+| **W10** | Dec 7, 2026 | Refine the workflow based on test results. Identify steps that can use rules or templates, clarify the roles of people and automation, and establish the documentation structure. |
+| **W11** | Dec 14, 2026 | Document how to run the workflow. Complete the instructions, guidelines, and templates, including required inputs, expected outputs, human review points, and quality checks. |
+| **W12** | Dec 21, 2026 | Test whether the workflow can be reproduced from the documentation alone. Share it with Pseudo Lab members and use their feedback to identify usability issues and missing instructions. |
+| **W13** | Dec 28, 2026 | Finalize the reusable workflows and supporting documentation. Hold a project retrospective and summarize key findings. |
+| **W14** | Jan 4, 2027 | Break week. |
+| **W15** | Feb 13, 2027 | Present OpenLoop, its workflows, and the project results to the wider Pseudo Lab community at the Grand Gathering. |
 
 # The OpenLoop Workflow
 
@@ -141,64 +151,33 @@ GitHub Contribution
         ↻
 ```
 
-OpenLoop begins with human-led content experimentation before introducing AI assistance and automation where appropriate.
+We began by experimenting with content manually, then introduced AI assistance and automation where they helped.
 
-This allows us to first understand **what good content looks like**, then determine which parts of the process are best handled through **human judgment, templates or rules, AI assistance, or automation**.
+This helped us determine where to use **human judgment, templates or rules, AI assistance, and automation**.
 
 <br>
 
 # Shared Workflow Development
 
-A core part of OpenLoop is exploring how the standardized content process can be translated into a **shared repository-based workflow**.
+We used a **shared GitHub repository** to build and test the standardized content process.
 
-Rather than building separate workflows, participants will work within one shared OpenLoop repository, taking primary responsibility for different workflow components while reviewing and integrating them together.
-
-Before development begins, the team will review example repositories together to understand how **instructions, guidelines, inputs, outputs, workflow structures, and QA processes** are organized.
-
-For each example, we will identify:
-
-- **Adopt** — Approaches that can be directly useful to OpenLoop
-- **Adapt** — Useful approaches that need modification for the OpenLoop context
-- **Avoid** — Unnecessary complexity or automation that does not add meaningful value
-
-These findings will inform the shared OpenLoop repository structure and the division of workflow responsibilities.
-
-### Workflow Evaluation
-
-The integrated workflow will be evaluated across:
-
-| Criterion | What We Evaluate |
-| --- | --- |
-| **Accuracy** | Does the output preserve source facts and technical meaning? |
-| **Content Quality** | Is the content clear and appropriate for global audiences? |
-| **Consistency** | Does the output follow the standardized OpenLoop format? |
-| **Efficiency** | How much time does the workflow require? |
-| **AI / Token Usage** | Is AI usage reasonable relative to the value it provides? |
-| **Human Intervention** | How much manual editing or correction is needed? |
-| **Reusability** | Can the workflow be applied to another project without rebuilding it? |
-
-The results will be used to refine the workflow and determine where human judgment, templates/rules, AI assistance, or automation provide the most effective approach.
+Each participant took responsibility for a workflow in the shared repository and helped test and review teammates’ work.
 
 <br>
 
-# Team
-
-> **OpenLoop encourages all members to contribute across Content Storytelling and Workflow Development.**
-
-## Core Team
+# Team and Contributors
 
 | Role | Name | Focus |
 | --- | --- | --- |
-| Builder | `@Alice` | Project direction & coordination |
-| Runner | `@name` | TBD |
-| Runner | `@name` | TBD |
-| Runner | `@name` | TBD |
-| Runner | `@name` | TBD |
-| Runner | `@name` | TBD |
+| Builder | [@basisey](https://github.com/basisey) | Project direction, team coordination, and workflow development |
+| Runner | [@Globalkmaria](https://github.com/Globalkmaria) | Workflow development |
+| Runner | [@sophie-son](https://github.com/sophie-son) | Workflow development |
 
-Workflow responsibilities will be defined collaboratively after the shared content process and repository architecture are established.
+The team built reusable workflows and reviewed each other’s work through project testing, feedback, and documentation.
 
-Each participant will take primary responsibility for a workflow component while contributing to peer review, testing, and integration across the shared repository.
+<a href="https://github.com/Pseudo-Lab/Open-Loop/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Pseudo-Lab/Open-Loop" alt="OpenLoop GitHub contributors" />
+</a>
 
 <br>
 
@@ -213,79 +192,20 @@ Each participant will take primary responsibility for a workflow component while
 
 <br>
 
-# Who We're Looking For
-
-> **OpenLoop welcomes anyone interested in bringing open-source projects to global audiences through content storytelling and AI-assisted workflow development.**
-
-We're looking for people with:
-
-- Experience or interest in content curation and storytelling
-- Interest in AI-assisted workflows for content and marketing
-- Interest in open-source communities and global engagement
-- Working proficiency in English
-- Experience or interest in visual content design using Canva, Figma, or similar tools
-- Familiarity with LinkedIn, Instagram, X, or other social content formats
-- Willingness to collaborate, experiment, document learnings, and contribute consistently
-
-No single participant is expected to be an expert across every area. OpenLoop is designed for members to learn by building, testing, and sharing workflows together.
-
-<br>
-
-# 🌱 How to Engage
-
-> **Let's OPEN the LOOP together.**
-
-There are many ways to participate in OpenLoop:
-
-- 🧭 **Builder** — Help shape and coordinate the project
-- 🏃 **Runner** — Build, test, and document content and workflow components
-- 👀 **Open Participant** — Join open sessions, follow experiments, and share feedback
-- 💻 **Contributor** — Improve the OpenLoop workflow or contribute directly to featured Pseudo Lab projects through GitHub
-
-❗️Join the community: [Pseudo Lab Discord](https://discord.gg/EPurkHVtp2)
-
-❗️Communication channel: Discord `#{{channel-name}}`
-
-**Anyone interested in OpenLoop is welcome to join our open sessions.**
-
-You can participate by:
-
-1. Joining our regular open sessions through the Pseudo Lab Discord
-2. Participating during Magical Week
-3. Meeting the OpenLoop team at Pseudo Lab community events
-4. Sharing feedback on the OpenLoop workflow and documentation
-5. Exploring featured projects and contributing directly through GitHub
-
-<br>
-
 # Archive
 
-This section documents the workflows, experiments, outputs, and learnings created throughout OpenLoop.
+OpenLoop’s reusable workflows, project outputs, and review records are organized in three folders.
 
-## Workflow & Resources
-
-- 🔄 OpenLoop Workflow: `URL`
-- 📖 Content Guidelines: `URL`
-- 🗂️ Repository Study: `URL`
-- 📋 Templates: `URL`
-- 🧪 Workflow Evaluation: `URL`
-
-## Content Collections
-
-| Collection | Featured Projects | Platform | Link |
-| --- | --- | --- | --- |
-| `OpenLoop Collection #1` | TBD | LinkedIn | `URL` |
-| `OpenLoop Collection #2` | TBD | LinkedIn | `URL` |
-
-## Project Log
-
-| Date | Update | Link |
+| Folder | What it contains | Start here |
 | --- | --- | --- |
-| `2026.10.26` | Standardized Content Format Selected | `URL` |
-| `2026.11.09` | Repository Architecture Designed | `URL` |
-| `2026.11.30` | Integrated OpenLoop Workflow Tested | `URL` |
-| `2026.12.28` | OpenLoop Toolkit Finalized | `URL` |
-| `2027.01.09` | Grand Gathering | `URL` |
+| [`workflows/`](workflows/) | Reusable workflows with setup instructions, templates, and scripts. | [Alice’s LinkedIn Carousel Automated v2](workflows/Alice/linkedin-carousel-automated-v2/) · [Maria’s Project Motion Generator](workflows/Maria/project-motion-generator/) · [Sophie’s LinkedIn Carousel Workflow](workflows/Sophie/) |
+| [`application/`](application/) | Project outputs organized by project and contributor. | [OpenLoop](application/openloop/) · [Science Agent Leaderboard](application/science-agent-leaderboard/) |
+| [`docs/`](docs/) | Peer evaluations, workflow improvements, and final retrospectives. | [Week 10 Evaluations](docs/workflow-evaluation-open-loop/) · [Week 11 Improvements](docs/future-imp/) · [Week 12 Final Reviews](docs/final-review/) |
+
+### Additional Resources
+
+- [OpenLoop Google Drive](https://drive.google.com/drive/folders/1lVwldjyz9aaCtkmGShzvgvPXccNhnmrp?usp=drive_link) — Weekly task records.
+- [OpenLoop Figma](https://www.figma.com/design/HlRaYs5vODFJxhfORYprmF/%EA%B0%80%EC%A7%9C%EC%97%B0%EA%B5%AC%EC%86%8C--OpenLoop-?node-id=4001-42&t=Sjsrc7oxoMJhXOxk-1) — Pseudo Lab asset guidelines and design experiments for the carousel workflows.
 
 <br>
 
@@ -304,14 +224,6 @@ Special thanks to everyone helping make Pseudo Lab projects more accessible to t
 [Pseudo Lab](https://pseudo-lab.com/) is a non-profit community focused on advancing machine learning and AI through open collaboration.
 
 Built around the values of **Sharing, Motivation, and Collaborative Joy**, Pseudo Lab brings together builders, researchers, learners, and contributors to experiment, share knowledge, and create open-source projects together.
-
-<br>
-
-# Contributors 😃
-
-<a href="https://github.com/Pseudo-Lab/Open-Loop/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Pseudo-Lab/Open-Loop" />
-</a>
 
 <br>
 
