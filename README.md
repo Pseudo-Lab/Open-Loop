@@ -20,13 +20,15 @@ Throughout Season 13, we designed, tested, and documented a repeatable workflow 
 
 ## Apply OpenLoop to Your Pseudo Lab Project
 
-If you’re working on a Pseudo Lab Season project, use your GitHub README or project page to create an English LinkedIn carousel, caption, or short motion video. Choose the workflow for the assets you need, open its setup guide, and prepare the listed inputs. You can use the same project across multiple workflows.
+If you’re working on a Pseudo Lab Season project, use your GitHub README or project page to create an English LinkedIn carousel, caption, or short motion video. 
 
 | Workflow | What you’ll create |
 | --- | --- |
-| [Alice · LinkedIn Carousel Automated v2](workflows/Alice/linkedin-carousel-automated-v2/) | A four-slide square LinkedIn carousel as editable SVGs and a PDF, plus an English LinkedIn caption. PNG previews and a contact sheet help you review the slides. |
+| [Alice · LinkedIn Carousel Automated v2](workflows/Alice/linkedin-carousel-automated-v2/) | A four-slide square LinkedIn carousel as editable SVGs and a PDF. 
 | [Maria · Project Motion Generator](workflows/Maria/project-motion-generator/) | A short 4:5 looping MP4 introducing your project, plus a thumbnail and suggested LinkedIn post text. |
-| [Sophie · GitHub README to LinkedIn Carousel](workflows/Sophie/) | A four-card English LinkedIn carousel in 4:5 format, with Figma-editable SVGs, PNGs, a PDF, and a 90–120-word LinkedIn caption. A browser preview lets you review the cards before exporting. |
+| [Sophie · GitHub README to LinkedIn Carousel](workflows/Sophie/) | A four-card English LinkedIn carousel in 4:5 format, with Figma-editable SVGs, PNGs, a PDF, and a 90–120-word LinkedIn caption. |
+
+Choose the workflow for the assets you need, open its setup guide, and prepare the listed inputs. You can use the same project across multiple workflows.
 
 <br>
 
@@ -57,7 +59,7 @@ Our long-term goal is to enable any Pseudo Lab project to use the OpenLoop workf
 > **Build manually. Standardize what works. Automate with purpose.**
 
 
-During Season 13, we defined what effective content for global audiences looked like, turned those findings into a shared process, and experimented with repository-based AI workflows using **Codex and Claude Code**.
+During Season 13, we defined what effective content for global audiences looked like, turned those findings into a shared process, and experimented with repository-based AI workflows using **ChatGPT and Claude Code**.
 
 We identified repetitive steps that AI could support and kept human review for storytelling, technical accuracy, and final publication decisions.
 
