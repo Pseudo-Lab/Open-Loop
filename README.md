@@ -22,11 +22,11 @@ Throughout Season 13, we designed, tested, and documented a repeatable workflow 
 
 If you’re working on a Pseudo Lab Season project, use your GitHub README or project page to create an English LinkedIn carousel, caption, or short motion video. 
 
-| Workflow | What you’ll create |
-| --- | --- |
-| [Alice · LinkedIn Carousel Automated v2](workflows/Alice/linkedin-carousel-automated-v2/) | A four-slide square LinkedIn carousel as editable SVGs and a PDF. 
-| [Maria · Project Motion Generator](workflows/Maria/project-motion-generator/) | A short 4:5 looping MP4 introducing your project, plus a thumbnail and suggested LinkedIn post text. |
-| [Sophie · GitHub README to LinkedIn Carousel](workflows/Sophie/) | A four-card English LinkedIn carousel in 4:5 format, with Figma-editable SVGs, PNGs, a PDF, and a 90–120-word LinkedIn caption. |
+| Contributor | Workflow | What you’ll create | Basic preparations |
+| --- | --- | --- | --- |
+| [Alice](https://github.com/basisey) | [LinkedIn Carousel Automated v2](workflows/Alice/linkedin-carousel-automated-v2/) | A four-slide square LinkedIn carousel as editable SVGs and a PDF. | Gather the GitHub repo URL, Pseudo Lab project page URL and copied page details, and a cover image. For local rendering, install Python 3.10+ and Inkscape. |
+| [Maria](https://github.com/Globalkmaria) | [Project Motion Generator](workflows/Maria/project-motion-generator/) | A short 4:5 looping MP4 introducing your project, plus a thumbnail and suggested LinkedIn post text. | Gather the project README or plan, key details, project links, and team names. Set up Node.js 20+, FFmpeg, Python, and Playwright Chromium. Add the season track for a version with music. |
+| [Sophie](https://github.com/sophie-son) | [GitHub README to LinkedIn Carousel](workflows/Sophie/) | A four-card English LinkedIn carousel in 4:5 format, with Figma-editable SVGs, PNGs, a PDF, and a 90–120-word LinkedIn caption. | Have the GitHub README URL ready. Project page content is optional. Use the browser preview for a quick check and set up Python 3.10+ and Playwright Chromium for the full export. |
 
 Choose the workflow for the assets you need, open its setup guide, and prepare the listed inputs. You can use the same project across multiple workflows.
 
