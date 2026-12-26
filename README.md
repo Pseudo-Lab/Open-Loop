@@ -181,9 +181,9 @@ OpenLoop’s reusable workflows, project outputs, and review records are organiz
 
 | Folder | What it contains | Start here |
 | --- | --- | --- |
-| [`workflows/`](workflows/) | Reusable workflows with setup instructions, templates, and scripts. | [Alice’s LinkedIn Carousel Automated v2](workflows/Alice/linkedin-carousel-automated-v2/) · [Maria’s Project Motion Generator](workflows/Maria/project-motion-generator/) · [Sophie’s LinkedIn Carousel Workflow](workflows/Sophie/) |
-| [`application/`](application/) | Project outputs organized by project and contributor. | [OpenLoop](application/openloop/) · [Science Agent Leaderboard](application/science-agent-leaderboard/) |
-| [`docs/`](docs/) | Peer evaluations, workflow improvements, and final retrospectives. | [Week 10 Evaluations](docs/workflow-evaluation-open-loop/) · [Week 11 Improvements](docs/future-imp/) · [Week 12 Final Reviews](docs/final-review/) |
+| [`workflows/`](workflows/) | Reusable workflows with setup instructions, templates, and scripts. | • [Alice’s LinkedIn Carousel Automated v2](workflows/Alice/linkedin-carousel-automated-v2/)<br>• [Maria’s Project Motion Generator](workflows/Maria/project-motion-generator/)<br>• [Sophie’s LinkedIn Carousel Workflow](workflows/Sophie/) |
+| [`application/`](application/) | Project outputs organized by project and contributor. | • [OpenLoop](application/openloop/)<br>• [Science Agent Leaderboard](application/science-agent-leaderboard/) |
+| [`docs/`](docs/) | Peer evaluations, workflow improvements, and final retrospectives. | • [Week 10 Evaluations](docs/workflow-evaluation-open-loop/)<br>• [Week 11 Improvements](docs/future-imp/)<br>• [Week 12 Final Reviews](docs/final-review/) |
 
 ### Additional Resources
 
