@@ -3,7 +3,7 @@
 <div align="center">
 <a href="https://pseudo-lab.com"><img src="https://img.shields.io/badge/PseudoLab-S13-3776AB" alt="PseudoLab"/></a>
 <a href="https://discord.gg/EPurkHVtp2"><img src="https://img.shields.io/badge/Discord-BF40BF" alt="Discord Community"/></a>
-<a href="https://github.com/Pseudo-Lab/OpenLoop/stargazers"><img src="https://img.shields.io/github/stars/Pseudo-Lab/Open-Loop" alt="Stars Badge"/></a>
+<a href="https://github.com/Pseudo-Lab/Open-Loop/stargazers"><img src="https://img.shields.io/github/stars/Pseudo-Lab/Open-Loop" alt="Stars Badge"/></a>
 <a href="https://github.com/Pseudo-Lab/Open-Loop/network/members"><img src="https://img.shields.io/github/forks/Pseudo-Lab/Open-Loop" alt="Forks Badge"/></a>
 <a href="https://github.com/Pseudo-Lab/Open-Loop/pulls"><img src="https://img.shields.io/github/issues-pr/Pseudo-Lab/Open-Loop" alt="Pull Requests Badge"/></a>
 <a href="https://github.com/Pseudo-Lab/Open-Loop/issues"><img src="https://img.shields.io/github/issues/Pseudo-Lab/Open-Loop" alt="Issues Badge"/></a>
@@ -129,16 +129,6 @@ OpenLoop set out to assemble a reusable **OpenLoop Toolkit** with the following 
 | **W13** | Dec 28, 2026 | Finalize the reusable workflows and supporting documentation. Hold a project retrospective and summarize key findings. |
 | **W14** | Jan 4, 2027 | Break week. |
 | **W15** | Feb 13, 2027 | Present OpenLoop, its workflows, and the project results to the wider Pseudo Lab community at the Grand Gathering. |
-
-# The OpenLoop Workflow
-
-> **Build manually. Standardize what works. Automate with purpose.**
-
-We began by experimenting with content manually, then introduced AI assistance and automation where they helped.
-
-This helped us determine where to use **human judgment, templates or rules, AI assistance, and automation**.
-
-<br>
 
 # Shared Workflow Development
 
